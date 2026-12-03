@@ -4,7 +4,7 @@
 - Project: `ivania-ajidagba` → https://ivania-ajidagba.vercel.app
 - Framework preset: Next.js. Build command `next build`. The Python function `api/index.py` is detected automatically from `requirements.txt`.
 - `vercel.json` rewrites `/api/py/(.*)` to the function and caps it at 10 seconds.
-- Deploys from the GitHub repository `ajiiv/ivania-ajidagba-portfolio` (`main` → production, other branches → previews).
+- Deploys from the GitHub repository `ajiiv/ivania-ajidagba-portfolio` (`master` → production, other branches → previews).
 
 ### Environment variables (Production and Preview)
 `PORTFOLIO_SUPABASE_URL`, `PORTFOLIO_SUPABASE_SERVICE_ROLE_KEY`, `INBOX_PASSWORD`, `IP_HASH_SALT`, `ALLOWED_ORIGINS`. See `.env.example`. Change them in Project → Settings → Environment Variables, then redeploy.
