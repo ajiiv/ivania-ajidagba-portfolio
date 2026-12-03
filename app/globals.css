@@ -1,26 +1,128 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Ivania Ajidagba design system: every colour, font, radius and motion
+   value lives here. Documented in docs/DESIGN_SYSTEM.md.
+   The site is dark-first (plum night); "paper" bands use the paper tokens.
+   ------------------------------------------------------------------ */
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* brand */
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-iris: var(--iris);
+  --color-iris-deep: var(--iris-deep);
+  --color-coral: var(--coral);
+  --color-mist: var(--mist);
+
+  /* shadcn semantic colours, mapped to the brand */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* type: Geist for everything readable, Geist Mono for stack tags and URLs */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-heading: var(--font-sans);
+
+  /* radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+
+  /* motion */
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: dark;
+
+  /* brand palette */
+  --night: #130f18;
+  --night-2: #1c1624;
+  --paper: #f5f2ee;
+  --ink: #17131c;
+  --iris: #8b6cff;
+  --iris-deep: #5b3fd6;
+  --coral: #ff6b47;
+  --mist: #a79fb3;
+
+  /* semantic */
+  --background: var(--night);
+  --foreground: #f3eff7;
+  --card: var(--night-2);
+  --card-foreground: #f3eff7;
+  --popover: var(--night-2);
+  --popover-foreground: #f3eff7;
+  --primary: var(--iris);
+  --primary-foreground: #ffffff;
+  --secondary: #2a2233;
+  --secondary-foreground: #f3eff7;
+  --muted: var(--night-2);
+  --muted-foreground: var(--mist);
+  --accent: #2a2233;
+  --accent-foreground: #f3eff7;
+  --destructive: #ff5a5f;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: var(--iris);
+  --radius: 0.875rem;
+
+  /* layout */
+  --gutter: max(5vw, 16px);
+  --content: 1240px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--iris);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--iris);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

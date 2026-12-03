@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivania Portfolio Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE  occasion: a personal studio site, confident and calm, editorial not flashy
+   IDEA   a working studio's project drawer: real sites filed as cards, pulled out and scrolled
+   PICTURE the hero's right side is the Case Stack: four browser cards, the front one scrolling its page
+   COLOUR plum-black night, warm paper, iris violet accent, one coral signal for "live"
+   TYPE   Geist (display, UI, body) + Geist Mono (stack tags, URLs) - Vercel's typeface, professional and technical
+   LAYOUT laptop: name left, card stack right; phone: name, stack, buttons stacked */
+:root{color-scheme:dark;--night:#130F18;--night2:#1C1624;--paper:#F5F2EE;--ink:#17131C;--iris:#8B6CFF;--irisd:#5B3FD6;--coral:#FF6B47;--mute:#A79FB3;--line:rgba(255,255,255,.09);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--night);color:#F3EFF7;font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.paper{background:var(--paper);color:var(--ink)}
+.note{font-size:14px;color:var(--mute);max-width:62ch}
+.paper .note{color:#5E5666}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+/* hero mock */
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:15px;color:var(--mute);margin-bottom:clamp(28px,5vw,64px)}
+.nav b{color:#fff;font-weight:700;margin-right:auto;letter-spacing:-.01em}
+.nav .wa{background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.name{font-size:clamp(46px,7.4vw,96px);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0}
+.name span{display:block;overflow:hidden}
+.name span i{display:block;font-style:normal;animation:rise .9s var(--ease) both}
+.name span:nth-child(2) i{animation-delay:.08s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.role{font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.015em;color:#C9BBFF;margin:18px 0 10px;line-height:1.2}
+.intro{color:#CFC8D8;max-width:46ch;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .16s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--iris);color:#fff}
+.b1:hover{background:#7A58FF}
+.b2{border:1px solid rgba(255,255,255,.22)}
+.b2:hover{background:rgba(255,255,255,.06)}
+.b2 svg{width:18px;height:18px}
+/* case stack mock */
+.stack{position:relative;height:clamp(320px,38vw,460px);perspective:1400px}
+.card{position:absolute;left:6%;right:6%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 30px 60px -30px rgba(0,0,0,.7);transform-origin:50% 0}
+.card .bar{height:26px;background:#EEEAF2;display:flex;align-items:center;gap:6px;padding:0 10px;font:500 11px "Geist Mono",monospace;color:#6B6375}
+.card .bar i{width:8px;height:8px;border-radius:50%;background:#D5CFDC}
+.card .bar em{font-style:normal;margin-left:8px}
+.page{position:absolute;left:0;right:0;top:26px;animation:scroll 9s var(--ease) infinite alternate}
+@keyframes scroll{0%,12%{transform:none}88%,100%{transform:translateY(-58%)}}
+.blk{margin:12px 14px;border-radius:8px}
+.c4{top:0;transform:translateY(0) translateZ(-180px) rotateX(13deg);opacity:.55}
+.c3{top:9%;transform:translateZ(-120px) rotateX(13deg);opacity:.75}
+.c2{top:18%;transform:translateZ(-60px) rotateX(13deg)}
+.c1{top:30%;transform:none}
+.tag{position:absolute;right:6%;bottom:-6px;font:500 12px "Geist Mono",monospace;color:var(--mute)}
+/* palette */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:22px}
+.sw div{border-radius:14px;padding:84px 14px 14px;font-size:14px;line-height:1.35;border:1px solid rgba(0,0,0,.06)}
+.sw b{display:block;font-size:15px}
+.sw code{font:500 12px "Geist Mono",monospace;opacity:.75}
+/* type */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:22px}
+.types div{border-top:2px solid var(--ink);padding-top:14px}
+.t1{font:800 44px/1 "Geist";letter-spacing:-.03em;margin:4px 0 8px}
+.t2{font:500 32px/1.1 "Geist";letter-spacing:-.02em;color:#5B3FD6;margin:10px 0 8px}
+.t3{font:500 17px/1.5 "Geist Mono";margin:10px 0 8px}
+.types p{margin:0;font-size:15px;color:#5E5666}
+/* rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.rhythm div{border-radius:10px;padding:56px 10px 12px;font-size:14px;line-height:1.3;font-weight:600}
+.rhythm small{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:2px}
+.rn{background:var(--night);color:#fff}
+.rp{background:#fff;color:var(--ink);border:1px solid #E4DEE9}
+.rv{background:linear-gradient(160deg,#2A1D52,#130F18);color:#fff}
+/* motion */
+.motion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;margin-top:22px}
+.motion div{border-top:1px solid var(--line);padding-top:12px}
+.motion b{display:block;font-size:17px;margin-bottom:2px}
+.motion span{color:var(--mute);font-size:15px}
+.motion code{font:500 13px "Geist Mono",monospace;color:#D9CFFF}
+.tpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.tpl div{background:#fff;border:1px solid #E4DEE9;border-radius:14px;padding:18px}
+.tpl b{font-size:18px;display:block;margin-bottom:4px}
+.tpl p{margin:0;font-size:15px;color:#4A4352}
+.live{display:inline-flex;align-items:center;gap:6px;font:500 12px "Geist Mono",monospace;color:var(--coral)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral)}
+@media(max-width:900px){.rhythm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.types,.motion,.tpl{grid-template-columns:minmax(0,1fr)}.stack{height:300px}}
+@media(max-width:480px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.page,.name span i{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap">
+    <div class="nav"><b>Ivania Ajidagba</b><span>Work</span><span>AI</span><span>How I ship</span><span>Contact</span><span class="wa">WhatsApp</span></div>
+    <div class="hero">
+      <div>
+        <h1 class="name"><span><i>Ivania</i></span><span><i>Ajidagba</i></span></h1>
+        <p class="role">Web Developer &amp; DevOps Practitioner</p>
+        <p class="intro">I build websites that do real work: taking bookings, saving enquiries, managing content. Then I deploy and look after them myself.</p>
+        <div class="btns">
+          <a class="btn b1" href="#work">See my work</a>
+          <a class="btn b2" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp me</a>
+        </div>
+      </div>
+      <div class="stack" aria-label="Preview of the project card stack">
+        <div class="card c4"><div class="bar"><i></i><i></i><i></i><em>clipforge</em></div></div>
+        <div class="card c3"><div class="bar"><i></i><i></i><i></i><em>chatbuddy</em></div></div>
+        <div class="card c2"><div class="bar"><i></i><i></i><i></i><em>nestwell-realty.vercel.app</em></div></div>
+        <div class="card c1"><div class="bar"><i></i><i></i><i></i><em>lash-by-rita.vercel.app</em></div>
+          <div class="page">
+            <div class="blk" style="height:120px;background:linear-gradient(135deg,#F6E3EC,#E7D6F5)"></div>
+            <div class="blk" style="height:16px;width:55%;background:#5B2A63"></div>
+            <div class="blk" style="height:10px;width:70%;background:#D9C9DD"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 14px">
+              <div style="height:70px;border-radius:8px;background:#EFE2F0"></div><div style="height:70px;border-radius:8px;background:#F4E6EA"></div><div style="height:70px;border-radius:8px;background:#EBDDF3"></div>
+            </div>
+            <div class="blk" style="height:110px;background:#F8F1F5;border:1px solid #EADCE8"></div>
+            <div class="blk" style="height:12px;width:40%;background:#5B2A63"></div>
+            <div class="blk" style="height:80px;background:#F1E6F4"></div>
+          </div>
+        </div>
+        <span class="tag">real screenshots go here · 1 / 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <h2>Colour: plum night, warm paper, one violet</h2>
+    <p class="note">Dark and light sections alternate down the page so each project shows clearly. Violet is the only real accent. Coral appears only as the small "live" dot beside deployed sites. <span class="live">live</span></p>
+    <div class="sw">
+      <div style="background:#130F18;color:#fff"><b>Night</b><code>#130F18</code><br>Hero, AI wall, contact</div>
+      <div style="background:#F5F2EE;color:#17131C;border-color:#E2DCE6"><b>Paper</b><code>#F5F2EE</code><br>Work, skills, experience</div>
+      <div style="background:#8B6CFF;color:#fff"><b>Iris</b><code>#8B6CFF</code><br>Buttons, links, focus</div>
+      <div style="background:#17131C;color:#fff"><b>Ink</b><code>#17131C</code><br>Text on paper</div>
+      <div style="background:#FF6B47;color:#17131C"><b>Coral signal</b><code>#FF6B47</code><br>"Live" markers only</div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" style="padding-top:0">
+  <div class="wrap">
+    <h2>Type: Geist and Geist Mono</h2>
+    <p class="note">One family in two cuts keeps it professional and consistent. Geist is the typeface Vercel designed, a fitting choice for a developer who deploys on Vercel. The templates' fonts are swapped to match.</p>
+    <div class="types">
+      <div><small>Display · Geist 800</small><div class="t1">Ships real sites.</div><p>Name and section headings.</p></div>
+      <div><small>Role and intros · Geist 500</small><div class="t2">for a paying client</div><p>Role line, intros, body text and buttons.</p></div>
+      <div><small>Technical · Geist Mono</small><div class="t3">FastAPI · Postgres · Vercel</div><p>Stack tags, URLs, the deploy pipeline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" style="padding-top:0">
+  <div class="wrap">
+    <h2>Page rhythm</h2>
+    <div class="rhythm">
+      <div class="rn">Hero<small>name + stack</small></div>
+      <div class="rp">Selected work<small>Case Stack Scroll</small></div>
+      <div class="rv">Building with AI<small>Assistant Wall</small></div>
+      <div class="rp">How I ship<small>pipeline</small></div>
+      <div class="rp">Skills<small>with evidence</small></div>
+      <div class="rp">Experience<small>+ CV download</small></div>
+      <div class="rn">Contact<small>form + WhatsApp</small></div>
+    </div>
+    <div class="tpl">
+      <div><b>Case Stack Scroll → Selected Work</b><p>Its 12 built-in fake company faces are removed. The four cards hold real full-page screenshots, and the front card scrolls its site (as in the hero above). Wheel, drag, swipe or arrow keys move through the stack. Clicking opens the case study.</p></div>
+      <div><b>Assistant Wall → Building with AI</b><p>Recoloured from bright violet glass to plum night with subtle frosting, so it sits inside the palette. Cards carry factual lines about ChatBuddy and ClipForge, and the badge reads "ivania".</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>Motion</h2>
+    <p class="note">GSAP (already needed by Case Stack Scroll) plus CSS. No extra animation libraries. One shared easing, <code style="font-family:Geist Mono">cubic-bezier(.23,1,.32,1)</code>, and everything turns off under reduced motion.</p>
+    <div class="motion">
+      <div><b>Name rises in</b><span>Each line slides up from a mask, 0.9s, staggered 80ms. Plays once on load.</span></div>
+      <div><b>Sites scroll inside their cards</b><span>The front card slowly scrolls its real full-page screenshot, then pauses. Hovering stops it.</span></div>
+      <div><b>Sections reveal once</b><span>Fade and lift 16px as they enter, with list items staggered. Content is never hidden from people who don't scroll.</span></div>
+      <div><b>Case-study frames</b><span>Desktop and phone frames scroll the live site side by side, and key screens slide in beside their text.</span></div>
+      <div><b>Buttons and links</b><span>Press scales to 0.97 and hovers ease colour over 200ms. The nav marks the section you're in.</span></div>
+      <div><b>Contact form</b><span>Inline validation, a sending state, then a clear sent or error message that doesn't move the layout.</span></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
