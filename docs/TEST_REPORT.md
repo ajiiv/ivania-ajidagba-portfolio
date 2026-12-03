@@ -15,6 +15,17 @@ Date: 2026-12-03. Environment: Windows 11, Node + Next.js 16.5, Python 3.12, Mic
 | Secret scan of the repository | No keys, tokens, connection strings or private email found |
 | Supabase security advisor | Only the expected "RLS enabled, no policies" notice (intended: server-only table) |
 
+## Production checks (https://ivania-ajidagba.vercel.app)
+| Check | Result |
+| --- | --- |
+| `/api/py/health` | `{"ok": true, "store": "supabase"}` |
+| `/`, `/inbox`, CV PDF and DOCX | 200 |
+| Security headers (CSP, X-Frame-Options, HSTS, Referrer-Policy), no X-Powered-By | Present |
+| `/inbox` noindex; inbox without password | noindex header; 401 |
+| POST from a foreign Origin | 403 |
+| Browser smoke, desktop and phone (read-only) | No console errors, no failed requests, form hydrates, no overflow |
+| One labelled message sent and read back through the inbox | 201, found in inbox, IP hash not exposed |
+
 ## What the tests cover
 **API (pytest)**: health, valid submit, every validation error, honeypot, body limit, wrong content type, origin check, rate limit, fail-closed on Vercel without storage, inbox password rules, constant-time compare, lockout, no IP hash in inbox output.
 
