@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 (2026-12-03)
+- Experience is now a scroll-driven slat shutter: earlier social media roles open up to reveal the current freelance web developer role. The bullet-point write-up is gone; education sits in the caption.
+
 ## 1.1.0 (2026-12-03)
 - AI section now shows ChatBuddy and ClipForge as real screens (phone and browser frames) with a three-step "how it works", replacing the animated chat wall.
 - CV removed from the site: no CV section, nav link or downloads. CV files are kept locally and no longer tracked in the public repository.

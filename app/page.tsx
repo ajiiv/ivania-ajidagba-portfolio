@@ -5,8 +5,9 @@ import { WorkExplorer } from "@/components/work-explorer"
 import { ContactIcons } from "@/components/contact-icons"
 import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
+import { SlatShutterHero } from "@/components/ui/slat-shutter-hero"
 import { projects, ringCards, stats } from "@/content/projects"
-import { education, experience, shipSteps, skillGroups } from "@/content/profile"
+import { education, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
 
 const heroFonts = {
@@ -108,34 +109,18 @@ export default function Home() {
         </div>
       </Band>
 
-      <Band id="experience">
-        <Heading title="Experience" />
-        <ol className="mt-10 grid gap-10">
-          {experience.map((r) => (
-            <li key={r.title} className="grid gap-2 border-t border-border pt-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
-              <p className="font-mono text-sm text-mist">{r.when}</p>
-              <div>
-                <h3 className="text-xl font-bold tracking-[-0.01em]">{r.title}</h3>
-                <p className="text-[15px] text-mist">{r.org}</p>
-                <ul className="mt-3 grid max-w-[70ch] gap-1.5 text-[16px] leading-relaxed text-foreground/85">
-                  {r.points.map((pt) => (
-                    <li key={pt} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-iris">
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-          <li className="grid gap-2 border-t border-border pt-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
-            <p className="font-mono text-sm text-mist">{education.when}</p>
-            <div>
-              <h3 className="text-xl font-bold tracking-[-0.01em]">{education.degree}</h3>
-              <p className="text-[15px] text-mist">{education.school}</p>
-            </div>
-          </li>
-        </ol>
-      </Band>
+      <div id="experience">
+        <h2 className="sr-only">Experience</h2>
+        <SlatShutterHero
+          coverSrc="/hero/sky.webp"
+          revealSrc="/work/lash-by-rita/desktop.webp"
+          kicker="Earlier · Duniate Culture, Nigeria · Indigo Jerseys, USA"
+          coverTitle={["Social media manager", "& content creator"]}
+          revealKicker="2025 – present · Self-employed"
+          revealTitle={["Freelance web developer", "& DevOps practitioner"]}
+          caption={`${education.degree}, ${education.school}, ${education.when}`}
+        />
+      </div>
 
       <Band id="contact" tone="night-2">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
