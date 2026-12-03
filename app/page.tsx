@@ -1,13 +1,19 @@
-import Image from "next/image"
-import type { CSSProperties } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { HaloRingHero } from "@/components/ui/halo-ring-hero"
+import { AssistantWall } from "@/components/ui/assistant-wall"
+import { WorkExplorer } from "@/components/work-explorer"
+import { ContactIcons } from "@/components/contact-icons"
 import { projects, ringCards, stats } from "@/content/projects"
+import { aiMessages, education, experience, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
 
 const heroFonts = {
   "--hrh-display": "var(--font-geist-sans), system-ui, sans-serif",
   "--hrh-mono": "var(--font-geist-mono), ui-monospace, monospace",
 } as CSSProperties
+
+const chatbuddy = projects.find((p) => p.slug === "chatbuddy")!
+const clipforge = projects.find((p) => p.slug === "clipforge")!
 
 export default function Home() {
   return (
@@ -21,6 +27,9 @@ export default function Home() {
           loadingLabel="Loading my work"
           links={[
             { label: "Work", href: "#work" },
+            { label: "AI", href: "#ai" },
+            { label: "Skills", href: "#skills" },
+            { label: "Experience", href: "#experience" },
             { label: "Contact", href: "#contact" },
           ]}
           headline={[
@@ -49,93 +58,145 @@ export default function Home() {
         />
       </div>
 
-      <section id="work" className="bg-paper text-ink px-[var(--gutter)] py-[clamp(56px,8vw,112px)]">
-        <div className="mx-auto max-w-[var(--content)]">
-          <h2 className="text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.02em]">Selected work</h2>
-          <p className="mt-3 max-w-[60ch] text-[17px] text-ink/70">
-            Every screen on this page is a real screenshot of the project.
-          </p>
+      <Band id="work" tone="paper">
+        <Heading title="Selected work" intro="What each project is about, with real screenshots. Drag the stack to move between them." />
+        <div className="mt-10">
+          <WorkExplorer projects={projects} />
+        </div>
+      </Band>
 
-          <div className="mt-12 grid gap-16">
-            {projects.map((p) => (
-              <article key={p.slug} className="grid items-center gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-                <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_30px_60px_-40px_rgb(23_19_28/0.5)]">
-                  <div className="flex h-8 items-center gap-1.5 border-b border-ink/10 bg-[#efebf2] px-3">
-                    <i className="size-2 rounded-full bg-ink/15" />
-                    <i className="size-2 rounded-full bg-ink/15" />
-                    <i className="size-2 rounded-full bg-ink/15" />
-                    <span className="ml-2 truncate font-mono text-xs text-ink/55">
-                      {p.live ? p.live.replace("https://", "") : `${p.slug} (local demo)`}
-                    </span>
-                  </div>
-                  <Image src={p.desktop} alt={`${p.name} home screen`} width={1440} height={900} className="h-auto w-full" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-iris-deep">
-                    {p.kind} · {p.status}
-                  </p>
-                  <h3 className="mt-1 text-[clamp(26px,2.8vw,34px)] font-bold leading-tight tracking-[-0.02em]">{p.name}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-ink/80">{p.oneLiner}</p>
-                  <p className="mt-3 text-[15px] text-ink/60">{p.role}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {p.stack.map((s) => (
-                      <li key={s} className="rounded-full border border-ink/15 px-3 py-1 font-mono text-xs text-ink/70">
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex flex-wrap gap-4 text-[15px] font-semibold">
-                    {p.live && (
-                      <a className="underline decoration-iris underline-offset-4 hover:text-iris-deep" href={p.live} target="_blank" rel="noreferrer">
-                        Visit live site ↗
-                      </a>
-                    )}
-                    {p.repo && (
-                      <a className="underline decoration-ink/30 underline-offset-4 hover:text-iris-deep" href={p.repo} target="_blank" rel="noreferrer">
-                        Code on GitHub ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+      <Band id="ai">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div>
+            <Heading title="Building with AI" />
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-foreground/80">
+              <strong className="font-semibold text-foreground">ChatBuddy</strong> is an AI assistant I built that connects to a real website and answers
+              visitors from its pages and products. I also test and help improve <strong className="font-semibold text-foreground">ClipForge</strong>, a
+              collaboration that uses the Claude API to turn long videos into short clips.
+            </p>
+            <p className="mt-4 max-w-[52ch] text-[15px] text-mist">
+              The cards on the right say what each one actually does. I build with AI tools like Claude Code every day, and I review, test and deploy what they help me write.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
+              <a className="underline decoration-iris underline-offset-4 hover:text-iris" href={chatbuddy.repo} target="_blank" rel="noreferrer">
+                ChatBuddy on GitHub ↗
+              </a>
+              <a className="underline decoration-iris underline-offset-4 hover:text-iris" href={clipforge.live} target="_blank" rel="noreferrer">
+                ClipForge ↗
+              </a>
+            </div>
+          </div>
+          <div className="h-[clamp(380px,46vw,560px)] overflow-hidden rounded-3xl border border-border">
+            <AssistantWall
+              messages={aiMessages}
+              placeholder="Ask about the website…"
+              badge="ivania"
+              interval={6}
+              background="#130f18"
+              glow="#b78cff"
+              haze="#5b3fd6"
+              glass="#6c5f86"
+              accent="#2a1650"
+              text="#f3eff7"
+              font="var(--font-geist-sans), system-ui, sans-serif"
+              style={{ width: "100%", height: "100%" }}
+            />
           </div>
         </div>
-      </section>
+      </Band>
 
-      <section id="contact" className="px-[var(--gutter)] py-[clamp(56px,8vw,112px)]">
-        <div className="mx-auto max-w-[var(--content)]">
-          <h2 className="text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.02em]">Let&apos;s build something</h2>
-          <p className="mt-3 max-w-[56ch] text-[17px] text-mist">
-            Available for freelance, contract or full-time work. The quickest way to reach me is WhatsApp.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-iris px-5 font-semibold text-white transition-[transform,background-color] duration-200 ease-[var(--ease-out-soft)] hover:bg-[#7a58ff] active:scale-[0.97]">
-              <WhatsAppIcon /> WhatsApp {site.phoneDisplay}
-            </a>
-            <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 font-semibold transition-colors hover:bg-white/5">
-              {site.email}
-            </a>
-            <a href={site.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 font-semibold transition-colors hover:bg-white/5">
-              GitHub
-            </a>
-            <a href={site.instagram} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 font-semibold transition-colors hover:bg-white/5">
-              Instagram
-            </a>
-          </div>
-          <p className="mt-16 text-sm text-mist">
-            © 2026 {site.name} · {site.location}
-          </p>
+      <Band id="process" tone="paper">
+        <Heading title="How I ship" intro="The same five steps on every project, from first layout to live site." />
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-5">
+          {shipSteps.map((s, i) => (
+            <li key={s.title} className="bg-paper p-6">
+              <span className="font-mono text-sm text-iris-deep">Step {i + 1}</span>
+              <h3 className="mt-2 text-xl font-bold tracking-[-0.01em]">{s.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Band>
+
+      <Band id="skills" tone="paper" flush>
+        <Heading title="Skills, with the proof" intro="No percentage bars. Each group says where you can see it in my work." />
+        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((g) => (
+            <section key={g.title} className="border-t-2 border-ink pt-4">
+              <h3 className="text-lg font-bold">{g.title}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {g.skills.map((s) => (
+                  <li key={s} className="rounded-full bg-white px-3 py-1 text-sm text-ink/85 ring-1 ring-ink/10">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm text-ink/60">{g.evidence}</p>
+            </section>
+          ))}
         </div>
-      </section>
+      </Band>
+
+      <Band id="experience">
+        <Heading title="Experience" />
+        <ol className="mt-10 grid gap-10">
+          {experience.map((r) => (
+            <li key={r.title} className="grid gap-2 border-t border-border pt-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
+              <p className="font-mono text-sm text-mist">{r.when}</p>
+              <div>
+                <h3 className="text-xl font-bold tracking-[-0.01em]">{r.title}</h3>
+                <p className="text-[15px] text-mist">{r.org}</p>
+                <ul className="mt-3 grid max-w-[70ch] gap-1.5 text-[16px] leading-relaxed text-foreground/85">
+                  {r.points.map((pt) => (
+                    <li key={pt} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-iris">
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+          <li className="grid gap-2 border-t border-border pt-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
+            <p className="font-mono text-sm text-mist">{education.when}</p>
+            <div>
+              <h3 className="text-xl font-bold tracking-[-0.01em]">{education.degree}</h3>
+              <p className="text-[15px] text-mist">{education.school}</p>
+            </div>
+          </li>
+        </ol>
+      </Band>
+
+      <Band id="contact" tone="night-2">
+        <Heading title="Let's build something" intro="Available for freelance, contract or full-time work. The quickest way to reach me is WhatsApp." />
+        <div className="mt-8">
+          <ContactIcons />
+        </div>
+        <p className="mt-6 grid gap-1 font-mono text-sm text-mist">
+          <span>{site.phoneDisplay} · WhatsApp</span>
+          <span>{site.email}</span>
+        </p>
+        <p className="mt-16 text-sm text-mist">
+          © 2026 {site.name} · {site.location}
+        </p>
+      </Band>
     </main>
   )
 }
 
-function WhatsAppIcon() {
+function Band({ id, tone = "night", flush, children }: { id: string; tone?: "night" | "night-2" | "paper"; flush?: boolean; children: ReactNode }) {
+  const toneClass = tone === "paper" ? "bg-paper text-ink" : tone === "night-2" ? "bg-night-2" : "bg-night"
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
-    </svg>
+    <section id={id} className={`${toneClass} px-[var(--gutter)] ${flush ? "pb-[clamp(56px,8vw,112px)] pt-4" : "py-[clamp(56px,8vw,112px)]"}`}>
+      <div className="mx-auto max-w-[var(--content)]">{children}</div>
+    </section>
+  )
+}
+
+function Heading({ title, intro }: { title: string; intro?: string }) {
+  return (
+    <>
+      <h2 className="text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.02em] text-balance">{title}</h2>
+      {intro && <p className="mt-3 max-w-[60ch] text-[17px] opacity-75">{intro}</p>}
+    </>
   )
 }

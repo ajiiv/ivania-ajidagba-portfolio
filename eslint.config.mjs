@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored third-party components (21st.dev): kept close to upstream, not linted.
+    "components/ui/**",
   ]),
 ]);
 

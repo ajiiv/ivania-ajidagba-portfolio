@@ -11,6 +11,12 @@ export type Project = {
   name: string
   /** One plain sentence: what it is and what it does. */
   oneLiner: string
+  /** Who the project is for. */
+  audience: string
+  /** What it does: three or four plain points. */
+  features: string[]
+  /** Optional context line (e.g. what a demo is connected to). */
+  note?: string
   kind: ProjectKind
   role: string
   categories: ProjectCategory[]
@@ -42,6 +48,13 @@ export const projects: Project[] = [
       "A booking website for a lash business in Bingham and Kaduna. Clients choose a set, a day and a time, and each booking lands in Rita's password-protected admin page.",
     kind: "Client work",
     role: "Designed, built and deployed for a paying client",
+    audience: "Rita's clients, who book from their phones, and Rita, who manages every booking.",
+    features: [
+      "Clients choose a set, a location (Bingham or Kaduna), a day and a time on a live schedule calendar.",
+      "A booking is saved on the server before the confirmation and its reference appear, with a one-tap WhatsApp message to Rita.",
+      "Prices, a contact form and a photo portfolio with a swipeable lightbox.",
+      "A password-protected admin page shows bookings on a calendar, plus every message."
+    ],
     categories: ["Web", "DevOps"],
     status: "Live",
     stack: ["Python", "FastAPI", "PostgreSQL", "Supabase", "Vercel", "pytest"],
@@ -57,6 +70,13 @@ export const projects: Project[] = [
       "A real estate website for a fictional agency. Visitors search and filter listings, browse property galleries and maps, and send enquiries that are saved to a database.",
     kind: "Personal project",
     role: "Designed, built and deployed",
+    audience: "People looking to buy or rent a home in Lagos, Abuja, Kaduna and Port Harcourt. The agency is fictional; the site is a full working practice build.",
+    features: [
+      "Search and filter listings by buy or rent, city, type, bedrooms and price.",
+      "Property pages with a photo gallery and a map.",
+      "Enquiry and viewing forms that save to a Supabase database, with an admin page that lists them.",
+      "Redeploys automatically on Vercel every time code is pushed to GitHub."
+    ],
     categories: ["Web", "DevOps"],
     status: "Live",
     stack: ["JavaScript", "Node.js", "Express", "Supabase", "PostgreSQL", "Vercel"],
@@ -72,6 +92,14 @@ export const projects: Project[] = [
       "An AI assistant that connects to a real website, reads its pages and products, and answers visitors' questions with links back to the right page.",
     kind: "Personal project",
     role: "Designed and built",
+    audience: "Online shops and organisations that want their website to answer visitors' questions at any hour.",
+    features: [
+      "Crawls a website (up to 3,000 pages), including product names, prices and stock.",
+      "Built-in search picks the best passages for each question, so an answer costs about the same however big the site is.",
+      "Answers through the Claude API with a link back to the page it came from. A free demo mode answers straight from the saved site.",
+      "An animated robot mascot, and one line of code adds the chat to any website."
+    ],
+    note: "Shown here connected to a real online shop's public website, in demo mode.",
     categories: ["AI", "Web"],
     status: "Live (demo mode)",
     stack: ["JavaScript", "Node.js", "Express", "Claude API", "Web crawler", "Search (BM25)"],
@@ -86,6 +114,14 @@ export const projects: Project[] = [
       "A tool that turns long videos into short vertical clips. It transcribes the recording, finds the strongest moments with the Claude API, and renders captioned clips.",
     kind: "Collaboration",
     role: "Collaborator: testing and improving",
+    audience: "Clippers, creators and brands who turn long recordings into short videos for social media.",
+    features: [
+      "Transcribes recordings word by word and detects shot changes.",
+      "Uses the Claude API to pick the strongest standalone moments.",
+      "Renders vertical, square or wide clips with captions, face-following framing and even loudness.",
+      "Workspaces and a review studio where people approve each clip before it is exported."
+    ],
+    note: "A collaboration: I test ClipForge and help improve it.",
     categories: ["AI"],
     status: "In progress",
     stack: ["Python", "FastAPI", "Claude API", "Whisper", "FFmpeg", "React"],
