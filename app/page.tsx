@@ -3,6 +3,8 @@ import { HaloRingHero } from "@/components/ui/halo-ring-hero"
 import { AssistantWall } from "@/components/ui/assistant-wall"
 import { WorkExplorer } from "@/components/work-explorer"
 import { ContactIcons } from "@/components/contact-icons"
+import { ContactForm } from "@/components/contact-form"
+import { SiteNav } from "@/components/site-nav"
 import { projects, ringCards, stats } from "@/content/projects"
 import { aiMessages, education, experience, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
@@ -17,7 +19,8 @@ const clipforge = projects.find((p) => p.slug === "clipforge")!
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
+      <SiteNav name={site.name} />
       <div style={heroFonts}>
         <HaloRingHero
           name={site.shortName}
@@ -30,6 +33,7 @@ export default function Home() {
             { label: "AI", href: "#ai" },
             { label: "Skills", href: "#skills" },
             { label: "Experience", href: "#experience" },
+            { label: "CV", href: "#cv" },
             { label: "Contact", href: "#contact" },
           ]}
           headline={[
@@ -166,15 +170,41 @@ export default function Home() {
         </ol>
       </Band>
 
-      <Band id="contact" tone="night-2">
-        <Heading title="Let's build something" intro="Available for freelance, contract or full-time work. The quickest way to reach me is WhatsApp." />
-        <div className="mt-8">
-          <ContactIcons />
+      <Band id="cv" tone="paper">
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <Heading title="My CV" intro="Web Developer & DevOps Practitioner. The same facts as this page, on one tidy document." />
+            <ul className="mt-5 grid gap-1.5 text-[15px] text-ink/75">
+              <li>Freelance web development and DevOps, 2025 to present</li>
+              <li>Lash by Rita, Nestwell Realty, ChatBuddy and ClipForge</li>
+              <li>Earlier: social media and content for Duniate Culture and Indigo Jerseys</li>
+            </ul>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="/cv/Ivania_Ajidagba_CV.pdf" download className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 font-semibold text-paper transition-[transform,background-color] duration-200 ease-[var(--ease-out-soft)] hover:bg-iris-deep active:scale-[0.97]">
+              Download PDF
+            </a>
+            <a href="/cv/Ivania_Ajidagba_CV.docx" download className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-6 font-semibold transition-colors hover:bg-ink/5">
+              Word (.docx)
+            </a>
+          </div>
         </div>
-        <p className="mt-6 grid gap-1 font-mono text-sm text-mist">
-          <span>{site.phoneDisplay} · WhatsApp</span>
-          <span>{site.email}</span>
-        </p>
+      </Band>
+
+      <Band id="contact" tone="night-2">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <Heading title="Let's build something" intro="Available for freelance, contract or full-time work. The quickest way to reach me is WhatsApp." />
+            <div className="mt-8">
+              <ContactIcons />
+            </div>
+            <p className="mt-6 grid gap-1 font-mono text-sm text-mist">
+              <span>{site.phoneDisplay} · WhatsApp</span>
+              <span>{site.email}</span>
+            </p>
+          </div>
+          <ContactForm />
+        </div>
         <p className="mt-16 text-sm text-mist">
           © 2026 {site.name} · {site.location}
         </p>

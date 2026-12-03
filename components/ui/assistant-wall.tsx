@@ -472,8 +472,7 @@ export function AssistantWall({
  `radial-gradient(circle 482.3px at ${(165.1 + GPAD).toFixed(1)}px ${(740.4 + GPAD).toFixed(1)}px, ${cm(gFloor, 100)} 0px, ${cm(gFloor, 72.6)} 120.6px, ${cm(gFloor, 24.9)} 241.2px, ${cm(gFloor, 19.4)} 361.7px, ${cm(gFloor, 0)} 482.3px)`,
  `radial-gradient(ellipse 212px 305px at ${(730 + wr - 720 + GPAD).toFixed(1)}px ${(62 + GPAD).toFixed(1)}px, ${cm(gLight, 96)} 0%, ${cm(gLight, 72)} 35%, ${cm(gLight, 33)} 66%, ${cm(gLight, 0)} 100%)`,
  `linear-gradient(${GPHI}deg, ${cm(gBand, 100)} ${gat(0)}, ${cm(gBand, 94.6)} ${gat(0.2)}, ${cm(gBand, 45.9)} ${gat(0.4)}, ${cm(gBand, 0)} ${gat(0.6)}, ${cm(gBand, 0)} ${gat(0.8)}, ${cm(gBand, 33)} ${gat(1)})`,
- gBase,
- ].join(", ")
+ ].join(", ") // the base colour goes in backgroundColor (no shorthand/longhand mix)
  const tx = (p: number) => `color-mix(in srgb, ${text} ${p}%, transparent)`
  const rimColor = `color-mix(in srgb, ${text} 80%, #f0d8ff)`
  const line = `color-mix(in srgb, ${text} 72%, #c9a2ff)`
@@ -519,7 +518,8 @@ export function AssistantWall({
  position: "absolute",
  inset: 0,
  borderRadius: RAD,
- background: glassField,
+ backgroundImage: glassField,
+ backgroundColor: gBase,
  backgroundSize: `${wr + 2 * GPAD}px ${STAGE_H + 2 * GPAD}px`,
  backgroundRepeat: "no-repeat",
  boxShadow: "0 22px 46px -18px rgba(8, 0, 28, calc(0.35 + var(--aw-hover, 0) * 0.25))",

@@ -1,0 +1,30 @@
+# Architecture
+
+```
+Browser ──► Vercel CDN ──► Next.js (static pages: /, /inbox)
+   │
+   └── fetch /api/py/* ──► vercel.json rewrite ──► api/index.py (FastAPI, Python function)
+                                                     │
+                                                     └── HTTPS (PostgREST, service-role key) ──► Supabase Postgres
+                                                                                                  table public.portfolio_messages
+```
+
+## Frontend (`app/`, `components/`, `content/`)
+- `app/page.tsx` renders every section in order: hero, work, AI, process, skills, experience, CV, contact, footer. Both pages are prerendered as static HTML.
+- Content lives in plain TypeScript files (`content/projects.ts`, `content/profile.ts`, `content/site.ts`), so copy changes never touch components.
+- Template components are vendored in `components/ui/` and excluded from lint:
+  - `halo-ring-hero.tsx`: three.js ring of project screenshots behind the headline
+  - `case-stack-scroll.tsx`: GSAP card stack used on large screens in Work
+  - `assistant-wall.tsx`: chat-style wall in the AI section
+- Client components: `work-explorer`, `site-nav`, `contact-form`, `inbox`. `lib/use-hydrated.ts` keeps forms disabled until React has hydrated, so a click can't fall back to a plain GET submit.
+
+## Backend (`api/index.py`)
+- One FastAPI app with three routes under `/api/py` (see API_DOCUMENTATION.md).
+- Storage is behind a small `Store` protocol: `SupabaseStore` in production, `MemoryStore` locally and in tests. On Vercel, missing Supabase settings fail closed (503) instead of silently using memory.
+- In development, `next.config.ts` rewrites `/api/py/*` to uvicorn on port 8000. In production, `vercel.json` rewrites it to the Python function.
+
+## Data
+`public.portfolio_messages(id uuid, created_at timestamptz, name, email, message, ip_hash)`. Row level security is on with no policies, and `anon`/`authenticated` have no grants, so only the service role (server) can read or write. The table lives in the same Supabase project as Nestwell Realty, under its own name.
+
+## CV pipeline
+`cv/cv-data.mjs` → `cv/build-cv.mjs` → Markdown, DOCX (npm `docx`) and PDF (HTML printed by local Edge/Chrome via playwright-core). PDF and DOCX are copied to `public/cv/` for download.
