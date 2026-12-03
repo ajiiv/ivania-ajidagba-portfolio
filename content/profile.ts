@@ -83,17 +83,3 @@ export const experience: Role[] = [
 ]
 
 export const education = { degree: "BSc Chemistry", school: "Kaduna State University", when: "2019 – 2024" }
-
-// Lines on the Assistant Wall. Facts from the ChatBuddy and ClipForge READMEs.
-// The first third cycles through the centre column.
-export const aiMessages: string[] = [
-  "I read a whole website,\nup to 3,000 pages,\nso I can answer for it.",
-  "Drop in a long video.\nClaude finds the moments\nworth sharing.",
-  "Asked about delivery?\nI answer from the shop's\nown shipping page.",
-  "I know the products,\ntheir prices and stock,\nstraight from the site.",
-  "Every word transcribed\nwith exact timings.",
-  "Vertical, square or wide,\nwith captions burned in.",
-  "No API credits yet?\nDemo mode answers from\nthe saved site for free.",
-  "Every clip waits for\na person to approve it.",
-  "One line of code\nadds me to any website.",
-]

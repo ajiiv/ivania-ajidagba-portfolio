@@ -27,4 +27,4 @@ Content width 1240px (`--content`), side padding `--gutter`. Sections are full-w
 - Buttons scale to 0.97 on press. Nothing animates on keyboard focus beyond the focus ring.
 
 ## Components
-Halo Ring Hero, Case Stack Scroll and Assistant Wall come from the provided templates (weighted "more halo, less case stack"). Contact platforms are icon buttons with `aria-label` and `title`.
+Halo Ring Hero and Case Stack Scroll come from the provided templates (weighted "more halo, less case stack"). The AI section shows real product screens in device frames instead of a simulated chat. Contact platforms are icon buttons with `aria-label` and `title`.

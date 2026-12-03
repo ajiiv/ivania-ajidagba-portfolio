@@ -46,3 +46,6 @@ next-env.d.ts
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# CV stays private (kept locally, never published)
+/cv/

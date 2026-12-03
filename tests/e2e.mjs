@@ -24,12 +24,12 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["ph
   page.on("pageerror", (e) => errors.push(e.message))
   page.on("console", (m) => m.type() === "error" && !/favicon|webpack-hmr|Download the React DevTools|status of 401/.test(m.text()) && errors.push(m.text()))
   const bad = []
-  page.on("response", (r) => r.status() >= 400 && !r.url().includes("/api/py/") && bad.push(`${r.status()} ${r.url()}`))
+  page.on("response", (r) => r.status() >= 400 && !r.url().includes("/api/py/") && !r.url().includes("/cv/") && bad.push(`${r.status()} ${r.url()}`))
 
   await page.goto(BASE + "/", { waitUntil: "networkidle" })
   await page.waitForTimeout(5000) // hero intro
   check(`${label}: h1 names Ivania`, (await page.locator("h1").first().getAttribute("aria-label"))?.includes("Ivania Ajidagba"))
-  for (const id of ["work", "ai", "process", "skills", "experience", "cv", "contact"]) {
+  for (const id of ["work", "ai", "process", "skills", "experience", "contact"]) {
     check(`${label}: section #${id} present`, (await page.locator(`#${id}`).count()) === 1)
   }
   check(`${label}: no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)))
@@ -40,11 +40,13 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["ph
   await page.waitForTimeout(600)
   check(`${label}: sticky nav visible after hero`, await page.locator("header nav").isVisible())
 
-  // CV downloads exist
+  // The CV is private: no section, no download link, files not served
+  check(`${label}: no CV section or download links`, (await page.locator('#cv, a[href*="/cv/"]').count()) === 0)
   for (const f of ["pdf", "docx"]) {
     const r = await page.request.get(`${BASE}/cv/Ivania_Ajidagba_CV.${f}`)
-    check(`${label}: CV .${f} downloads`, r.ok(), `${r.status()}`)
+    check(`${label}: CV .${f} not served`, r.status() === 404, `${r.status()}`)
   }
+  check(`${label}: AI section shows real screenshots`, (await page.locator("#ai img").count()) === 2)
 
   // contact form: client validation, then a real submit
   if (label === "desktop") {

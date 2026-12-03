@@ -5,7 +5,7 @@ Date: 2026-12-03. Environment: Windows 11, Node + Next.js 16.5, Python 3.12, Mic
 | Check | Result |
 | --- | --- |
 | API tests, `pytest tests/test_api.py` | **21 / 21 passed** |
-| Browser end-to-end, `node tests/e2e.mjs` (desktop 1440×900, phone 390×844, reduced motion) | **36 / 36 passed** |
+| Browser end-to-end, `node tests/e2e.mjs` (desktop 1440×900, phone 390×844, reduced motion) | **38 / 38 passed** |
 | Live Supabase integration, `tests/integration_supabase.py` | **All passed**: insert, rate-limit count, read-back without IP hash, anon key blocked, cleanup |
 | `npx eslint .` | Clean |
 | `npx tsc --noEmit` | Clean |
@@ -19,7 +19,7 @@ Date: 2026-12-03. Environment: Windows 11, Node + Next.js 16.5, Python 3.12, Mic
 | Check | Result |
 | --- | --- |
 | `/api/py/health` | `{"ok": true, "store": "supabase"}` |
-| `/`, `/inbox`, CV PDF and DOCX | 200 |
+| `/`, `/inbox` | 200 |
 | Security headers (CSP, X-Frame-Options, HSTS, Referrer-Policy), no X-Powered-By | Present |
 | `/inbox` noindex; inbox without password | noindex header; 401 |
 | POST from a foreign Origin | 403 |
@@ -29,7 +29,7 @@ Date: 2026-12-03. Environment: Windows 11, Node + Next.js 16.5, Python 3.12, Mic
 ## What the tests cover
 **API (pytest)**: health, valid submit, every validation error, honeypot, body limit, wrong content type, origin check, rate limit, fail-closed on Vercel without storage, inbox password rules, constant-time compare, lockout, no IP hash in inbox output.
 
-**Browser (e2e)**: name in the heading, every section present, no horizontal overflow on desktop or phone, project overviews, sticky nav after the hero, CV PDF and DOCX download, empty-form errors, real submit and success message, inbox wrong and right password, inbox `noindex` header, no failed asset requests, no console errors, hero readable with reduced motion.
+**Browser (e2e)**: name in the heading, every section present, no horizontal overflow on desktop or phone, project overviews, sticky nav after the hero, CV not linked or served (404), AI section shows real screenshots, empty-form errors, real submit and success message, inbox wrong and right password, inbox `noindex` header, no failed asset requests, no console errors, hero readable with reduced motion.
 
 ## Not covered yet
 - Lighthouse scores on the deployed site

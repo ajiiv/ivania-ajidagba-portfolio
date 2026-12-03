@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from "react"
 import { HaloRingHero } from "@/components/ui/halo-ring-hero"
-import { AssistantWall } from "@/components/ui/assistant-wall"
+import { AiShowcase } from "@/components/ai-showcase"
 import { WorkExplorer } from "@/components/work-explorer"
 import { ContactIcons } from "@/components/contact-icons"
 import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
 import { projects, ringCards, stats } from "@/content/projects"
-import { aiMessages, education, experience, shipSteps, skillGroups } from "@/content/profile"
+import { education, experience, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
 
 const heroFonts = {
@@ -33,7 +33,6 @@ export default function Home() {
             { label: "AI", href: "#ai" },
             { label: "Skills", href: "#skills" },
             { label: "Experience", href: "#experience" },
-            { label: "CV", href: "#cv" },
             { label: "Contact", href: "#contact" },
           ]}
           headline={[
@@ -70,43 +69,11 @@ export default function Home() {
       </Band>
 
       <Band id="ai">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div>
-            <Heading title="Building with AI" />
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-foreground/80">
-              <strong className="font-semibold text-foreground">ChatBuddy</strong> is an AI assistant I built that connects to a real website and answers
-              visitors from its pages and products. I also test and help improve <strong className="font-semibold text-foreground">ClipForge</strong>, a
-              collaboration that uses the Claude API to turn long videos into short clips.
-            </p>
-            <p className="mt-4 max-w-[52ch] text-[15px] text-mist">
-              The cards on the right say what each one actually does. I build with AI tools like Claude Code every day, and I review, test and deploy what they help me write.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
-              <a className="underline decoration-iris underline-offset-4 hover:text-iris" href={chatbuddy.repo} target="_blank" rel="noreferrer">
-                ChatBuddy on GitHub ↗
-              </a>
-              <a className="underline decoration-iris underline-offset-4 hover:text-iris" href={clipforge.live} target="_blank" rel="noreferrer">
-                ClipForge ↗
-              </a>
-            </div>
-          </div>
-          <div className="h-[clamp(380px,46vw,560px)] overflow-hidden rounded-3xl border border-border">
-            <AssistantWall
-              messages={aiMessages}
-              placeholder="Ask about the website…"
-              badge="ivania"
-              interval={6}
-              background="#130f18"
-              glow="#b78cff"
-              haze="#5b3fd6"
-              glass="#6c5f86"
-              accent="#2a1650"
-              text="#f3eff7"
-              font="var(--font-geist-sans), system-ui, sans-serif"
-              style={{ width: "100%", height: "100%" }}
-            />
-          </div>
-        </div>
+        <Heading
+          title="Building with AI"
+          intro="Two AI products, shown as they really look. I build with AI tools like Claude Code every day, and I review, test and deploy what they help me write."
+        />
+        <AiShowcase chatbuddy={chatbuddy} clipforge={clipforge} />
       </Band>
 
       <Band id="process" tone="paper">
@@ -168,27 +135,6 @@ export default function Home() {
             </div>
           </li>
         </ol>
-      </Band>
-
-      <Band id="cv" tone="paper">
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <Heading title="My CV" intro="Web Developer & DevOps Practitioner. The same facts as this page, on one tidy document." />
-            <ul className="mt-5 grid gap-1.5 text-[15px] text-ink/75">
-              <li>Freelance web development and DevOps, 2025 to present</li>
-              <li>Lash by Rita, Nestwell Realty, ChatBuddy and ClipForge</li>
-              <li>Earlier: social media and content for Duniate Culture and Indigo Jerseys</li>
-            </ul>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a href="/cv/Ivania_Ajidagba_CV.pdf" download className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 font-semibold text-paper transition-[transform,background-color] duration-200 ease-[var(--ease-out-soft)] hover:bg-iris-deep active:scale-[0.97]">
-              Download PDF
-            </a>
-            <a href="/cv/Ivania_Ajidagba_CV.docx" download className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-6 font-semibold transition-colors hover:bg-ink/5">
-              Word (.docx)
-            </a>
-          </div>
-        </div>
       </Band>
 
       <Band id="contact" tone="night-2">

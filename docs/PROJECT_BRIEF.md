@@ -8,7 +8,7 @@ Small businesses looking for a website, and teams hiring for web development or 
 
 ## Deliverables
 - Next.js site with a Python (FastAPI) contact API, deployed on a `*.vercel.app` subdomain
-- Updated CV in Markdown, DOCX and PDF, with the original preserved
+- Updated CV in Markdown, DOCX and PDF, with the original preserved. Kept private: not downloadable from the site (Ivania's call: a download button is bad marketing to clients)
 - Documentation, tests, security review, a public GitHub repository
 
 ## Confirmed facts (from Ivania)

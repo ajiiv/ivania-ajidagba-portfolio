@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-03)
+- AI section now shows ChatBuddy and ClipForge as real screens (phone and browser frames) with a three-step "how it works", replacing the animated chat wall.
+- CV removed from the site: no CV section, nav link or downloads. CV files are kept locally and no longer tracked in the public repository.
+
 ## 1.0.0 (2026-12-03)
 - First release of the portfolio.
 - Halo ring hero showing real screenshots of each project; Work section with a card stack on large screens and cards on phones.
