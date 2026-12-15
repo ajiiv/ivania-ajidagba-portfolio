@@ -6,6 +6,7 @@ import { ContactIcons } from "@/components/contact-icons"
 import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
 import { SlatShutterHero } from "@/components/ui/slat-shutter-hero"
+import { ShipDeal } from "@/components/ship-deal"
 import { projects, ringCards, stats } from "@/content/projects"
 import { education, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
@@ -77,20 +78,12 @@ export default function Home() {
         <AiShowcase chatbuddy={chatbuddy} clipforge={clipforge} />
       </Band>
 
-      <Band id="process" tone="paper">
-        <Heading title="How I ship" intro="The same five steps on every project, from first layout to live site." />
-        <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-5">
-          {shipSteps.map((s, i) => (
-            <li key={s.title} className="bg-paper p-6">
-              <span className="font-mono text-sm text-iris-deep">Step {i + 1}</span>
-              <h3 className="mt-2 text-xl font-bold tracking-[-0.01em]">{s.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Band>
+      <section id="process">
+        <h2 className="sr-only">How I ship</h2>
+        <ShipDeal steps={shipSteps} />
+      </section>
 
-      <Band id="skills" tone="paper" flush>
+      <Band id="skills" tone="paper">
         <Heading title="Skills, with the proof" intro="No percentage bars. Each group says where you can see it in my work." />
         <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g) => (

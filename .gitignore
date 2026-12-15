@@ -49,3 +49,6 @@ __pycache__/
 
 # CV stays private (kept locally, never published)
 /cv/
+# ...including any CV build that lands outside cv/
+/*.docx
+/*CV*.pdf
