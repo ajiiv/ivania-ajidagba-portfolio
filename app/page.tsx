@@ -7,6 +7,7 @@ import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
 import { SlatShutterHero } from "@/components/ui/slat-shutter-hero"
 import { ShipDeal } from "@/components/ship-deal"
+import { WorkDeal } from "@/components/work-deal"
 import { projects, ringCards, stats } from "@/content/projects"
 import { education, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
@@ -63,8 +64,14 @@ export default function Home() {
         />
       </div>
 
-      <Band id="work" tone="paper">
-        <Heading title="Selected work" intro="What each project is about, with real screenshots. Drag the stack to move between them." />
+      {/* The hero's second beat: the ring's screens deal back out, one card per project. */}
+      <section id="work">
+        <h2 className="sr-only">Selected work</h2>
+        <WorkDeal projects={projects} />
+      </section>
+
+      <Band tone="paper">
+        <Heading title="A closer look" intro="What each project is about, with real screenshots. Drag the stack to move between them." />
         <div className="mt-10">
           <WorkExplorer projects={projects} />
         </div>
@@ -137,7 +144,7 @@ export default function Home() {
   )
 }
 
-function Band({ id, tone = "night", flush, children }: { id: string; tone?: "night" | "night-2" | "paper"; flush?: boolean; children: ReactNode }) {
+function Band({ id, tone = "night", flush, children }: { id?: string; tone?: "night" | "night-2" | "paper"; flush?: boolean; children: ReactNode }) {
   const toneClass = tone === "paper" ? "bg-paper text-ink" : tone === "night-2" ? "bg-night-2" : "bg-night"
   return (
     <section id={id} className={`${toneClass} px-[var(--gutter)] ${flush ? "pb-[clamp(56px,8vw,112px)] pt-4" : "py-[clamp(56px,8vw,112px)]"}`}>
