@@ -109,7 +109,7 @@ export default function Home() {
 function Band({ id, tone = "night", flush, children }: { id?: string; tone?: "night" | "night-2" | "paper"; flush?: boolean; children: ReactNode }) {
   const toneClass = tone === "paper" ? "bg-paper text-ink" : tone === "night-2" ? "bg-night-2" : "bg-night"
   return (
-    <section id={id} className={`${toneClass} px-[var(--gutter)] ${flush ? "pb-[clamp(56px,8vw,112px)] pt-4" : "py-[clamp(56px,8vw,112px)]"}`}>
+    <section id={id} className={`${toneClass} px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)] ${flush ? "pb-[clamp(56px,8vw,112px)] pt-4" : "py-[clamp(56px,8vw,112px)]"}`}>
       <div className="mx-auto max-w-[var(--content)]">{children}</div>
     </section>
   )
