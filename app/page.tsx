@@ -4,6 +4,7 @@ import { WorkExplorer } from "@/components/work-explorer"
 import { ContactIcons } from "@/components/contact-icons"
 import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
+import { SiteSidebar } from "@/components/site-sidebar"
 import { SlatShutterHero } from "@/components/ui/slat-shutter-hero"
 import { PrismHeroSection } from "@/components/prism-hero-section"
 import { ShipDeal } from "@/components/ship-deal"
@@ -18,7 +19,11 @@ const clipforge = projects.find((p) => p.slug === "clipforge")!
 export default function Home() {
   return (
     <main id="top">
-      <SiteNav name={site.name} />
+      {/* Top bar below lg; the glass rail takes over from lg up. Only one is ever displayed. */}
+      <div className="lg:hidden">
+        <SiteNav name={site.name} />
+      </div>
+      <SiteSidebar name={site.name} projects={projects} />
       <PrismHeroSection />
 
       {/* The hero's second beat: the four projects deal in as cards. */}
