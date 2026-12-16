@@ -129,7 +129,7 @@ export function SlatShutterHero({
   slats = 8,
   length = 3,
   className,
-}: SlatShutterHeroProps) {
+}: SlatShutterHeroProps): React.JSX.Element {
   const ref = React.useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
@@ -147,7 +147,7 @@ export function SlatShutterHero({
       <section id={id} className={cn("relative h-svh w-full overflow-hidden bg-black", className)}>
         <img src={revealSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-x-0 bottom-0 grid gap-10 p-6 md:p-12">
+        <div className="absolute inset-x-0 bottom-0 grid gap-10 p-6 md:p-12 lg:pl-[108px]">
           <div>
             {kicker && <p className="mb-4 font-mono text-[14px] text-white/80">{kicker}</p>}
             <h3 className={titleClass}>
@@ -197,7 +197,7 @@ export function SlatShutterHero({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
 
         {/* copy */}
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 p-6 md:px-12 md:pb-12">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 p-6 md:px-12 md:pb-12 lg:pl-[108px]">
           <div className="min-w-0">
             <AnimatePresence mode="wait" initial={false}>
               {revealed ? (
