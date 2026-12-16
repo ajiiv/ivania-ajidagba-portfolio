@@ -1,21 +1,16 @@
-import type { CSSProperties, ReactNode } from "react"
-import { HaloRingHero } from "@/components/ui/halo-ring-hero"
+import type { ReactNode } from "react"
 import { AiShowcase } from "@/components/ai-showcase"
 import { WorkExplorer } from "@/components/work-explorer"
 import { ContactIcons } from "@/components/contact-icons"
 import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
 import { SlatShutterHero } from "@/components/ui/slat-shutter-hero"
+import { PrismHeroSection } from "@/components/prism-hero-section"
 import { ShipDeal } from "@/components/ship-deal"
 import { WorkDeal } from "@/components/work-deal"
-import { projects, ringCards, stats } from "@/content/projects"
+import { projects } from "@/content/projects"
 import { education, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
-
-const heroFonts = {
-  "--hrh-display": "var(--font-geist-sans), system-ui, sans-serif",
-  "--hrh-mono": "var(--font-geist-mono), ui-monospace, monospace",
-} as CSSProperties
 
 const chatbuddy = projects.find((p) => p.slug === "chatbuddy")!
 const clipforge = projects.find((p) => p.slug === "clipforge")!
@@ -24,47 +19,9 @@ export default function Home() {
   return (
     <main id="top">
       <SiteNav name={site.name} />
-      <div style={heroFonts}>
-        <HaloRingHero
-          name={site.shortName}
-          nameSuffix=" Ajidagba"
-          cards={ringCards()}
-          sky="/hero/sky.webp"
-          loadingLabel="Loading my work"
-          links={[
-            { label: "Work", href: "#work" },
-            { label: "AI", href: "#ai" },
-            { label: "Skills", href: "#skills" },
-            { label: "Experience", href: "#experience" },
-            { label: "Contact", href: "#contact" },
-          ]}
-          headline={[
-            [
-              { text: "I build " },
-              { text: "websites", underline: true },
-              { text: " for real businesses and " },
-              { text: "AI assistants", underline: true },
-              { text: " that know them." },
-            ],
-            [
-              { text: "Then I " },
-              { text: "test", underline: true },
-              { text: ", " },
-              { text: "secure", underline: true },
-              { text: " and " },
-              { text: "deploy", underline: true },
-              { text: " them myself." },
-            ],
-          ]}
-          stats={[
-            { value: stats.projects, label: "Projects" },
-            { value: stats.live, label: "Live sites" },
-            { value: stats.ai, label: "AI projects" },
-          ]}
-        />
-      </div>
+      <PrismHeroSection />
 
-      {/* The hero's second beat: the ring's screens deal back out, one card per project. */}
+      {/* The hero's second beat: the four projects deal in as cards. */}
       <section id="work">
         <h2 className="sr-only">Selected work</h2>
         <WorkDeal projects={projects} />
