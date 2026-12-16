@@ -52,3 +52,9 @@ __pycache__/
 # ...including any CV build that lands outside cv/
 /*.docx
 /*CV*.pdf
+
+# Working notes and prompts for OTHER projects that land in this folder.
+# This repo is public: a stray here is published on push.
+# Named exactly, not /Claude-Code-*.md — that would also match the tracked
+# Claude-Code-Project-Workflow-Template.md that CLAUDE.md links to.
+/Claude-Code-MAB-Global-Website-Prompt.md
