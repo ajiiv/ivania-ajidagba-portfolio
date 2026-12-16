@@ -19,6 +19,9 @@ FastAPI contact API. It is her shop window for freelance and full-time work.
 - Four projects dealt in on scroll (`components/work-deal.tsx`), five ship steps
   (`components/ship-deal.tsx`), both on `components/ui/card-deal.tsx`.
 - Rail-clearance fixes for every section (commits `5c4c957`, `8e6c70b`).
+- **Mobile checked on the live site, 15 Dec 2026** (Ivania, on her own phone): below `lg` the
+  top bar replaces the rail and its links scroll correctly, the crystal hero renders, and both
+  scroll-pinned sections land their cards. Checked by eye, not profiled.
 - Full CV text is in `CLAUDE.md` as reference. It is still never published on the site.
 
 ## In progress
@@ -27,10 +30,9 @@ Nothing half-written. Working tree is clean; `master` == `origin/master` at `8e6
 ## Next
 1. **Rotate the 21st.dev API key** (it lives in the MCP config outside this repo). It was read
    into a chat on 15 Dec, so by rule 6 of the recovery workflow it is burned.
-2. Open the site on a real phone. Below `lg` the rail is hidden and the top bar takes over, and
-   **that path has never been looked at** — nor has WebGL + two scroll-pinned 3D sections on
-   mid-range Android.
-3. Run Lighthouse. Never run since the 3D work landed.
+2. Run Lighthouse. Never run since the 3D work landed — still the main unknown.
+3. Test the *other* mobile platform. One phone passed on 15 Dec (below), but iPhone and Android
+   render WebGL and scroll-pinning differently, so one pass does not cover both.
 4. Rest of `TASKS.md`: confirm the Duniate 70% figure, Lash by Rita admin password, Nestwell push.
 
 ## Gotchas
