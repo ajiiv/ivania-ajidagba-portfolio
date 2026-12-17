@@ -138,8 +138,8 @@ community side of a project is covered as well as the technical side.
 *Social Media Manager & Content Creator — Duniate Culture, Nigeria*
 
 - Developed and managed social media campaigns promoting African arts and culture.
-- Created graphics, videos and articles, and grew engagement through content planning and community
-  interaction.
+- Grew social media engagement by 70% through content planning and community interaction.
+- Created graphics, videos and articles for the organisation's channels.
 - Supported digital storytelling around the organisation's mission, including awareness and
   fundraising work.
 
@@ -156,10 +156,10 @@ community side of a project is covered as well as the technical side.
 
 Available for freelance, contract, remote or full-time work.
 
-**Not on the CV, on purpose:** the "70% engagement increase" at Duniate Culture is held back until
-Ivania confirms the figure (see [TASKS.md](./TASKS.md)); "viral campaigns" at Indigo Jerseys was
-softened; prompt caching in ChatBuddy was left out because it was never tested live. Never add a
-claim, employer, date or metric that is not already in `cv/`.
+**Not on the CV, on purpose:** "viral campaigns" at Indigo Jerseys was softened; prompt caching in ChatBuddy was left out because it was never tested live. Never add a
+claim, employer, date or metric that is not already in `cv/`. The Duniate "70% engagement"
+figure was confirmed by Ivania on 16 Dec 2026 and is now on the CV; how it was measured is not
+recorded, so don't restate it with a method or a date range.
 
 ## Docs
 
