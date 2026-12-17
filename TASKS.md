@@ -1,7 +1,9 @@
 # Tasks
 
 ## Waiting on Ivania
-- [ ] Confirm the "70% engagement increase" at Duniate Culture before it goes back on the (private) CV.
+- [x] Confirm the "70% engagement increase" at Duniate Culture before it goes back on the (private) CV.
+      Confirmed by Ivania 16 Dec 2026; added to both CV builds, `content/profile.ts` and the CV copy in
+      `CLAUDE.md`. The measurement basis was not given, so the figure is stated plainly without one.
 - [ ] Turn on GitHub "Keep my email private" and "Block command line pushes that expose my email".
 - [ ] Rotate the 21st.dev API key.
 - [ ] Change the Lash by Rita admin password (12+ characters).

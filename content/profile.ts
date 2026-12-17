@@ -70,7 +70,7 @@ export const experience: Role[] = [
     org: "Duniate Culture, Nigeria",
     when: "Earlier",
     points: [
-      "Ran social media campaigns promoting African arts and culture.",
+      "Ran social media campaigns promoting African arts and culture, growing engagement by 70%.",
       "Created graphics, videos and articles that told the organisation's story.",
     ],
   },
