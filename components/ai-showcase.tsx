@@ -18,7 +18,7 @@ export function AiShowcase({ chatbuddy, clipforge }: { chatbuddy: Project; clipf
         ]}
         link={{ href: chatbuddy.repo!, label: "ChatBuddy on GitHub" }}
         media={
-          <div className="mx-auto w-[min(300px,78vw)] rounded-[2.4rem] border border-white/12 bg-[#0b090e] p-2.5 shadow-[0_30px_80px_-30px_rgba(139,108,255,0.45)]">
+          <div className="mx-auto w-[min(300px,78vw)] rounded-[2.4rem] border border-white/12 bg-[#0b0b0b] p-2.5 shadow-[0_30px_80px_-30px_rgba(224,20,29,0.45)]">
             <div className="overflow-hidden rounded-[1.9rem]">
               <Image src="/work/chatbuddy/ring-02.webp" alt="ChatBuddy answering a delivery question for an online shop, with a link to the shipping page" width={540} height={960} sizes="300px" className="h-auto w-full" />
             </div>
@@ -35,7 +35,7 @@ export function AiShowcase({ chatbuddy, clipforge }: { chatbuddy: Project; clipf
         ]}
         link={clipforge.live ? { href: clipforge.live, label: "ClipForge" } : undefined}
         media={
-          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0b090e] shadow-[0_30px_80px_-30px_rgba(255,107,71,0.35)]">
+          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0b0b0b] shadow-[0_30px_80px_-30px_rgba(224,20,29,0.35)]">
             <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3" aria-hidden="true">
               <span className="size-2.5 rounded-full bg-white/20" />
               <span className="size-2.5 rounded-full bg-white/20" />
@@ -66,10 +66,10 @@ function Row({
     <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div className={flip ? "lg:order-2" : ""}>{media}</div>
       <div className={flip ? "lg:order-1" : ""}>
-        <p className="font-mono text-sm text-iris">
+        <p className="font-mono text-sm text-coral">
           {project.kind} · {project.role.replace(/^Collaborator:\s*/i, "").replace(/^./, (c) => c.toUpperCase())}
         </p>
-        <h3 className="mt-2 text-[clamp(26px,3vw,36px)] font-bold tracking-[-0.02em]">{project.name}</h3>
+        <h3 className="mt-2 font-wide text-[clamp(22px,2.6vw,34px)]">{project.name}</h3>
         <p className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-foreground/80">{project.oneLiner}</p>
         <ol className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
           {steps.map(([title, text], i) => (
@@ -88,7 +88,7 @@ function Row({
           ))}
         </p>
         {link && (
-          <a className="mt-6 inline-block text-[15px] font-semibold underline decoration-iris underline-offset-4 hover:text-iris" href={link.href} target="_blank" rel="noreferrer">
+          <a className="mt-6 inline-block text-[15px] font-semibold underline decoration-signal underline-offset-4 hover:text-coral" href={link.href} target="_blank" rel="noreferrer">
             {link.label} ↗
           </a>
         )}

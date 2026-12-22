@@ -33,7 +33,7 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["ph
     check(`${label}: section #${id} present`, (await page.locator(`#${id}`).count()) === 1)
   }
   check(`${label}: no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)))
-  check(`${label}: 4 project overviews in DOM`, (await page.locator("#work h3").count()) >= 4 || label === "desktop")
+  check(`${label}: work carousel lists every project`, (await page.locator("#work [aria-roledescription=carousel] button[aria-label]").count()) === 5)
 
   // nav appears after scrolling past the hero
   await page.evaluate(() => document.getElementById("skills").scrollIntoView({ behavior: "instant" }))

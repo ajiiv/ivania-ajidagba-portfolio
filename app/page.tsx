@@ -1,14 +1,14 @@
 import type { ReactNode } from "react"
 import { AiShowcase } from "@/components/ai-showcase"
-import { WorkExplorer } from "@/components/work-explorer"
+import { IntroHero } from "@/components/intro-hero"
+import { TornMarquee } from "@/components/torn-marquee"
+import { WorkCarousel } from "@/components/work-carousel"
 import { ContactIcons } from "@/components/contact-icons"
 import { ContactForm } from "@/components/contact-form"
 import { SiteNav } from "@/components/site-nav"
 import { SiteSidebar } from "@/components/site-sidebar"
 import { SlatShutterHero } from "@/components/ui/slat-shutter-hero"
-import { PrismHeroSection } from "@/components/prism-hero-section"
 import { ShipDeal } from "@/components/ship-deal"
-import { WorkDeal } from "@/components/work-deal"
 import { projects } from "@/content/projects"
 import { education, shipSteps, skillGroups } from "@/content/profile"
 import { site } from "@/content/site"
@@ -24,20 +24,13 @@ export default function Home() {
         <SiteNav name={site.name} />
       </div>
       <SiteSidebar name={site.name} projects={projects} />
-      <PrismHeroSection />
+      <IntroHero />
+      <TornMarquee words={[site.name, "Web developer", "DevOps", site.location]} />
 
-      {/* The hero's second beat: the projects deal in as cards. */}
       <section id="work">
         <h2 className="sr-only">Selected work</h2>
-        <WorkDeal projects={projects} />
+        <WorkCarousel projects={projects} />
       </section>
-
-      <Band tone="paper">
-        <Heading title="A closer look" intro="What each project is about, with real screenshots. Drag the stack to move between them." />
-        <div className="mt-10">
-          <WorkExplorer projects={projects} />
-        </div>
-      </Band>
 
       <Band id="ai">
         <Heading
@@ -74,7 +67,7 @@ export default function Home() {
       <div id="experience">
         <h2 className="sr-only">Experience</h2>
         <SlatShutterHero
-          coverSrc="/hero/sky.webp"
+          coverSrc="/texture/paper.webp"
           revealSrc="/work/lash-by-rita/desktop.webp"
           kicker="Earlier · Duniate Culture, Nigeria · Indigo Jerseys, USA"
           coverTitle={["Social media manager", "& content creator"]}
@@ -107,7 +100,7 @@ export default function Home() {
 }
 
 function Band({ id, tone = "night", flush, children }: { id?: string; tone?: "night" | "night-2" | "paper"; flush?: boolean; children: ReactNode }) {
-  const toneClass = tone === "paper" ? "bg-paper text-ink" : tone === "night-2" ? "bg-night-2" : "bg-night"
+  const toneClass = tone === "paper" ? "texture-paper text-ink" : tone === "night-2" ? "bg-night-2" : "texture-dark"
   return (
     <section id={id} className={`${toneClass} px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)] ${flush ? "pb-[clamp(56px,8vw,112px)] pt-4" : "py-[clamp(56px,8vw,112px)]"}`}>
       <div className="mx-auto max-w-[var(--content)]">{children}</div>
@@ -118,7 +111,7 @@ function Band({ id, tone = "night", flush, children }: { id?: string; tone?: "ni
 function Heading({ title, intro }: { title: string; intro?: string }) {
   return (
     <>
-      <h2 className="text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.02em] text-balance">{title}</h2>
+      <h2 className="font-wide text-[clamp(28px,4vw,56px)] leading-[1.02] text-balance">{title}</h2>
       {intro && <p className="mt-3 max-w-[60ch] text-[17px] opacity-75">{intro}</p>}
     </>
   )

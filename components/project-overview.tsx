@@ -5,7 +5,7 @@ export function ProjectOverview({ p, headingLevel = "h3" }: { p: Project; headin
   const H = headingLevel
   return (
     <div>
-      <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-iris-deep">
+      <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-signal-deep">
         <span>{p.kind}</span>
         <span aria-hidden="true">·</span>
         <span className="inline-flex items-center gap-1.5">
@@ -13,7 +13,7 @@ export function ProjectOverview({ p, headingLevel = "h3" }: { p: Project; headin
           {p.status}
         </span>
       </p>
-      <H className="mt-1 text-[clamp(26px,2.8vw,36px)] font-bold leading-tight tracking-[-0.02em]">{p.name}</H>
+      <H className="mt-1 font-wide text-[clamp(22px,2.4vw,34px)] leading-tight">{p.name}</H>
       <p className="mt-3 text-[17px] leading-relaxed text-ink/85">{p.oneLiner}</p>
 
       <dl className="mt-5 grid gap-4 text-[15px] leading-relaxed">
@@ -26,7 +26,7 @@ export function ProjectOverview({ p, headingLevel = "h3" }: { p: Project; headin
           <dd className="mt-1">
             <ul className="grid gap-1.5 text-ink/75">
               {p.features.map((f) => (
-                <li key={f} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-iris">
+                <li key={f} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-signal">
                   {f}
                 </li>
               ))}
@@ -52,12 +52,12 @@ export function ProjectOverview({ p, headingLevel = "h3" }: { p: Project; headin
 
       <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
         {p.live && (
-          <a className="underline decoration-iris underline-offset-4 transition-colors hover:text-iris-deep" href={p.live} target="_blank" rel="noreferrer">
+          <a className="underline decoration-signal underline-offset-4 transition-colors hover:text-signal-deep" href={p.live} target="_blank" rel="noreferrer">
             Visit live site ↗
           </a>
         )}
         {p.repo && (
-          <a className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-iris-deep" href={p.repo} target="_blank" rel="noreferrer">
+          <a className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-signal-deep" href={p.repo} target="_blank" rel="noreferrer">
             Code on GitHub ↗
           </a>
         )}

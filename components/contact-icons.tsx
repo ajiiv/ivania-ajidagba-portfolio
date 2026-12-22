@@ -38,7 +38,7 @@ export function ContactIcons() {
               {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
               className={
                 "group relative inline-grid size-14 place-items-center rounded-full transition-[transform,background-color,border-color] duration-200 ease-[var(--ease-out-soft)] active:scale-[0.95] " +
-                (l.primary ? "bg-iris text-white hover:bg-[#7a58ff]" : "border border-white/20 hover:border-white/40 hover:bg-white/5")
+                (l.primary ? "bg-signal text-white hover:bg-[#b80f17]" : "border border-white/20 hover:border-white/40 hover:bg-white/5")
               }
             >
               <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">

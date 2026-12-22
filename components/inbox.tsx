@@ -35,8 +35,8 @@ export function Inbox() {
         <label htmlFor="inbox-pw" className="text-sm font-medium">
           Inbox password
         </label>
-        <input id="inbox-pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="rounded-xl border border-white/15 bg-night-2 px-4 py-3 text-[16px] outline-none focus:border-iris" />
-        <button disabled={loading || !password} className="min-h-11 rounded-full bg-iris px-6 font-semibold text-white disabled:opacity-60">
+        <input id="inbox-pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="rounded-xl border border-white/15 bg-night-2 px-4 py-3 text-[16px] outline-none focus:border-signal" />
+        <button disabled={loading || !password} className="min-h-11 rounded-full bg-signal px-6 font-semibold text-white disabled:opacity-60">
           {loading ? "Opening…" : "Open inbox"}
         </button>
         {error && (
@@ -67,7 +67,7 @@ export function Inbox() {
                 {new Date(m.created_at).toLocaleString()}
               </time>
             </div>
-            <a href={`mailto:${encodeURIComponent(m.email)}`} className="text-sm text-iris underline-offset-4 hover:underline">
+            <a href={`mailto:${encodeURIComponent(m.email)}`} className="text-sm text-signal underline-offset-4 hover:underline">
               {m.email}
             </a>
             {/* rendered as text: React escapes it, so HTML in a message can't run */}

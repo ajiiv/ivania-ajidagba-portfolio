@@ -13,11 +13,10 @@ FastAPI contact API. It is her shop window for freelance and full-time work.
 - Deployed: https://ivania-ajidagba.vercel.app — **auto-deploys from `master`, so master is production**
 
 ## Done
-- Crystal hero (`components/ui/prism-hero.tsx` + `prism-hero-section.tsx`, R3F). Verified live.
+- Paper redesign (22 Dec 2026): `intro-hero.tsx` (helix ribbon), `torn-marquee.tsx`,
+  `work-carousel.tsx`; five ship steps (`components/ship-deal.tsx`) on `components/ui/card-deal.tsx`.
 - Glass rail nav from `lg` up (`components/site-sidebar.tsx`); `SiteNav` top bar below `lg`.
   Scroll-spy, smooth scroll, hash rewrite — all verified live at 1396px.
-- Five projects dealt in on scroll (`components/work-deal.tsx`), five ship steps
-  (`components/ship-deal.tsx`), both on `components/ui/card-deal.tsx`.
 - Rail-clearance fixes for every section (commits `5c4c957`, `8e6c70b`).
 - **Mobile checked on the live site, 15 Dec 2026** (Ivania, on her own phone): below `lg` the
   top bar replaces the rail and its links scroll correctly, the crystal hero renders, and both
@@ -38,15 +37,14 @@ Nothing half-written. Working tree is clean; `master` == `origin/master` at `8e6
 ## Gotchas
 - `card-deal.tsx` draws **each card face 50 times** (24 strips x 2 copies + the flat face). Use a
   CSS `background-image`, never `<img>`/`next/image`, or you get 200 image elements in one section.
-- `PrismHero` renders its headline only as a WebGL texture — no real heading. The `sr-only` `<h1>`
-  in `prism-hero-section.tsx` is load-bearing for accessibility and SEO. Do not remove it.
-- Its `background`/`tint`/`accent` go into `THREE.Color`, which cannot parse a CSS custom
-  property, so those literal hex values cannot be swapped for tokens.
+- No portrait or avatar on this site, by request; the hero tile is a drawn mark.
+- After changing screenshots, rerun `node scripts/make-hero-assets.mjs` for the ribbon crops.
+- The helix hero needs the headline font's cap height and baseline as props; change them with the font.
+- The hero has its own nav, so the rail and top bar stay hidden until `#intro` has scrolled away.
+- `components/ui/halo-ring-hero.tsx` and `ringCards()` are unused; left in place deliberately.
 - The rail is fixed at 16px and 68px wide (16–84px). Any new full-bleed section needs left
   clearance past it at `lg`, or its heading ends up under the glass.
 - `components/ui/` is eslint-ignored: `tsc` and the browser are the only cover there.
-- `components/ui/halo-ring-hero.tsx` and `ringCards()` in `content/projects.ts` are orphaned by
-  the hero swap. Left in place deliberately, not dead-code to "clean up" without asking.
 
 ## Never do
 - Never run `shadcn init` — it overwrites `components.json` and rewrites the tokens in

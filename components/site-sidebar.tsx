@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Boxes, Cpu, Layers, Mail, Send, Sparkles, UserRound, Wrench } from "lucide-react"
 import { LiquidGlassExpandableSidebar, type GlassNavGroup, type GlassNavItem } from "@/components/ui/liquid-glass-expandable-sidebar"
+import { usePastHero } from "@/lib/use-past-hero"
 import type { Project } from "@/content/projects"
 
 /**
@@ -20,6 +21,7 @@ const SECTIONS = ["work", "ai", "process", "skills", "experience", "contact"] as
 
 export function SiteSidebar({ name, projects }: { name: string; projects: Project[] }) {
   const [activeId, setActiveId] = useState("")
+  const shown = usePastHero()
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -72,8 +74,14 @@ export function SiteSidebar({ name, projects }: { name: string; projects: Projec
   }
 
   return (
-    <div className="pointer-events-none fixed inset-y-0 left-4 z-50 hidden items-center lg:flex">
-      <div className="pointer-events-auto">
+    <div
+      inert={!shown}
+      className={
+        "pointer-events-none fixed inset-y-0 left-4 z-50 hidden items-center transition-[transform,opacity] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none lg:flex " +
+        (shown ? "" : "-translate-x-24 opacity-0")
+      }
+    >
+      <div className={shown ? "pointer-events-auto" : ""}>
         <LiquidGlassExpandableSidebar
           groups={groups}
           brand={name}

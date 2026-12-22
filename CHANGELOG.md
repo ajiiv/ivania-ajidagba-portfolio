@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (2026-12-22)
+- New look: crumpled grid paper, black and signal red, with Archivo Expanded for headings.
+- New hero: "Hi, I'm Ivania", with a ribbon of real project screens spinning through it (`helix-ribbon-hero.tsx`).
+- Work is now one carousel (`hero-carousel.tsx`) with the selected project's overview below it. The dealt cards, the draggable card stack and the crystal hero are gone.
+- A torn black paper strip with moving text sits between the hero and the work.
+
 ## 1.3.0 (2026-12-22)
 - Added Kaduna Climate Action Lab (kcalproject.site) to the work section, with real screenshots. Five projects now deal into three columns on wide screens.
 - `scripts/capture.mjs` crops full-page captures that exceed the WebP height limit.

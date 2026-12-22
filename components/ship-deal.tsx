@@ -5,7 +5,7 @@ import type { Step } from "@/content/profile"
 
 /**
  * "How I ship" as a dealt grid: one card per step rises from the lower corner, curls in flight,
- * fills with iris light and flattens into its cell. The iris bloom behind the grid grows as the
+ * fills with red light and flattens into its cell. The red bloom behind the grid grows as the
  * cards land and then follows the pointer through the gaps.
  *
  * Copy comes from content/profile.ts — this component only decides how a step looks on a card.
@@ -15,14 +15,14 @@ export function ShipDeal({ steps }: { steps: Step[] }) {
     label: `Step ${i + 1}, ${step.title}: ${step.text}`,
     content: (
       // The card is the container, so cqw measures the whole card and the type scales with it.
-      // Colours come through --deal-* so the copy filled with the light flips to white on iris.
+      // Colours come through --deal-* so the copy filled with the light flips to white on red.
       <div className="h-full w-full bg-[var(--deal-bg,var(--paper))] text-[var(--deal-ink,var(--ink))] [container-type:size]">
         <div className="flex h-full flex-col justify-between p-[6cqw]">
           <span className="font-mono text-[3.2cqw] tracking-[0.08em] uppercase opacity-70">
             Step {i + 1}
           </span>
           <div>
-            <span className="block text-[8cqw] leading-none font-bold tracking-[-0.03em]">
+            <span className="block font-wide text-[7.4cqw] leading-none">
               {step.title}
             </span>
             <span className="mt-[2.4cqw] block max-w-[72%] text-[3.4cqw] leading-[1.35] text-[var(--deal-mute,color-mix(in_srgb,var(--ink)_65%,transparent))]">
@@ -41,11 +41,11 @@ export function ShipDeal({ steps }: { steps: Step[] }) {
       aspect={0.58}
       radius={18}
       length={3.6}
-      tint="var(--iris)"
+      tint="var(--signal)"
       tintInk="#ffffff"
       curl={100}
     >
-      {/* A night band under the cards: an iris bloom rises from below as they land. */}
+      {/* A night band under the cards: an red bloom rises from below as they land. */}
       <div className="absolute inset-0 bg-night" />
       <div
         className="absolute inset-x-[-20%] bottom-0 h-[110svh]"
@@ -54,7 +54,7 @@ export function ShipDeal({ steps }: { steps: Step[] }) {
           translate: "0 calc((1 - var(--form)) * 18svh)",
         }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(55%_62%_at_50%_100%,#e7e0ff_0%,#b9a4ff_16%,#8b6cff_34%,#5b3fd6_52%,#2e1f6b_74%,transparent_94%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(55%_62%_at_50%_100%,#ffe3e0_0%,#ff8f88_16%,var(--signal)_34%,var(--signal-deep)_52%,#450609_74%,transparent_94%)]" />
       </div>
       {/* The foot fades to paper, so the dark band meets the skills band below without a hard edge. */}
       <div
@@ -70,7 +70,7 @@ export function ShipDeal({ steps }: { steps: Step[] }) {
             filter: "blur(calc(clamp(0, var(--p) - 0.01, 0.1) * 60px))",
           }}
         >
-          <h2 className="text-[clamp(32px,6vw,68px)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
+          <h2 className="font-wide text-[clamp(30px,5.4vw,68px)] leading-[1.02] text-balance">
             <span className="block">How I ship</span>
             <span className="block text-mist">Five steps, every project.</span>
           </h2>

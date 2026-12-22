@@ -65,7 +65,7 @@ export function ContactForm() {
   }
 
   const field =
-    "mt-1.5 w-full rounded-xl border bg-night px-4 py-3 text-[16px] text-foreground placeholder:text-mist/60 outline-none transition-[border-color,box-shadow] duration-200 focus:border-iris focus:ring-2 focus:ring-iris/30"
+    "mt-1.5 w-full rounded-xl border bg-night px-4 py-3 text-[16px] text-foreground placeholder:text-mist/60 outline-none transition-[border-color,box-shadow] duration-200 focus:border-signal focus:ring-2 focus:ring-signal/30"
   const border = (k: keyof Errors) => (errors[k] ? "border-destructive" : "border-white/15")
 
   return (
@@ -96,7 +96,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={!ready || state.kind === "sending"}
-          className="inline-flex min-h-11 items-center rounded-full bg-iris px-6 font-semibold text-white transition-[transform,background-color,opacity] duration-200 ease-[var(--ease-out-soft)] hover:bg-[#7a58ff] active:scale-[0.97] disabled:opacity-60"
+          className="inline-flex min-h-11 items-center rounded-full bg-signal px-6 font-semibold text-white transition-[transform,background-color,opacity] duration-200 ease-[var(--ease-out-soft)] hover:bg-[#b80f17] active:scale-[0.97] disabled:opacity-60"
         >
           {state.kind === "sending" ? "Sending…" : "Send message"}
         </button>

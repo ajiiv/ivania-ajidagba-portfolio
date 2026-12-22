@@ -24,7 +24,13 @@ export type Project = {
   stack: string[]
   live?: string
   repo?: string
-  /** Portrait phone screens used in the Halo Ring hero. */
+  /** Headline on the work carousel; a newline starts a second line. */
+  poster: string
+  /** Backdrop colour while this project is in focus. */
+  accent: string
+  /** 3:2 screens for the hero ribbon (scripts/make-hero-assets.mjs). */
+  ribbon: string[]
+  /** Portrait phone screens: the carousel cards. */
   ring: string[]
   desktop: string
   desktopFull: string
@@ -33,6 +39,9 @@ export type Project = {
 
 const shots = (slug: string, count: number) =>
   Array.from({ length: count }, (_, i) => `/work/${slug}/ring-${String(i + 1).padStart(2, "0")}.webp`)
+
+const ribbon = (slug: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `/work/${slug}/ribbon-${String(i + 1).padStart(2, "0")}.webp`)
 
 const media = (slug: string) => ({
   desktop: `/work/${slug}/desktop.webp`,
@@ -60,6 +69,9 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "PostgreSQL", "Supabase", "Vercel", "pytest"],
     live: "https://lash-by-rita.vercel.app",
     repo: "https://github.com/ajiiv/lash-by-rita",
+    poster: "Lash\nby Rita",
+    accent: "#c2517a",
+    ribbon: ribbon("lash-by-rita", 3),
     ring: shots("lash-by-rita", 6),
     ...media("lash-by-rita"),
   },
@@ -81,6 +93,9 @@ export const projects: Project[] = [
     status: "Live",
     stack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Three.js", "Supabase", "Vercel"],
     live: "https://www.kcalproject.site",
+    poster: "Kaduna Climate\nAction Lab",
+    accent: "#1f6fd1",
+    ribbon: ribbon("kcal", 3),
     ring: shots("kcal", 6),
     ...media("kcal"),
   },
@@ -103,6 +118,9 @@ export const projects: Project[] = [
     stack: ["JavaScript", "Node.js", "Express", "Supabase", "PostgreSQL", "Vercel"],
     live: "https://nestwell-realty.vercel.app",
     repo: "https://github.com/ajiiv/nestwell-realty",
+    poster: "Nestwell\nRealty",
+    accent: "#2f7d5b",
+    ribbon: ribbon("nestwell-realty", 2),
     ring: shots("nestwell-realty", 7),
     ...media("nestwell-realty"),
   },
@@ -125,6 +143,9 @@ export const projects: Project[] = [
     status: "Live (demo mode)",
     stack: ["JavaScript", "Node.js", "Express", "Claude API", "Web crawler", "Search (BM25)"],
     repo: "https://github.com/ajiiv/Chat-buddy-",
+    poster: "Chat\nBuddy",
+    accent: "#e0141d",
+    ribbon: ribbon("chatbuddy", 1),
     ring: shots("chatbuddy", 4),
     ...media("chatbuddy"),
   },
@@ -147,18 +168,26 @@ export const projects: Project[] = [
     status: "In progress",
     stack: ["Python", "FastAPI", "Claude API", "Whisper", "FFmpeg", "React"],
     live: "https://clipforgehq.vercel.app",
+    poster: "Clip\nForge",
+    accent: "#c98a1b",
+    ribbon: ribbon("clipforge", 3),
     ring: shots("clipforge", 3),
     ...media("clipforge"),
   },
 ]
 
-/** Ring order: alternate projects so neighbouring cards differ. */
-export function ringCards(): string[] {
-  const queues = projects.map((p) => [...p.ring])
-  const out: string[] = []
+type Shot = { src: string; title: string }
+
+/** Alternate projects so neighbouring cards differ. */
+function interleave(key: "ring" | "ribbon"): Shot[] {
+  const queues = projects.map((p) => p[key].map((src) => ({ src, title: p.name })))
+  const out: Shot[] = []
   while (queues.some((q) => q.length)) for (const q of queues) if (q.length) out.push(q.shift()!)
   return out
 }
+
+export const ringCards = () => interleave("ring").map((s) => s.src)
+export const ribbonCards = () => interleave("ribbon")
 
 export const stats = {
   projects: projects.length,

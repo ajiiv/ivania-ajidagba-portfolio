@@ -78,7 +78,7 @@ function Slat({
   )
 }
 
-const titleClass = "text-[clamp(40px,5.6vw,84px)] font-normal leading-[1.02] tracking-[-0.035em] text-white"
+const titleClass = "font-wide text-[clamp(24px,3vw,54px)] leading-[1.04] text-white"
 
 function Headline({ lines, kicker }: { lines: [string, string]; kicker?: string }) {
   return (

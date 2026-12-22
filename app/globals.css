@@ -5,7 +5,7 @@
 /* ------------------------------------------------------------------
    Ivania Ajidagba design system: every colour, font, radius and motion
    value lives here. Documented in docs/DESIGN_SYSTEM.md.
-   The site is dark-first (plum night); "paper" bands use the paper tokens.
+   The site is dark-first (near-black); "paper" bands use the paper tokens.
    ------------------------------------------------------------------ */
 
 @custom-variant dark (&:is(.dark *));
@@ -16,8 +16,8 @@
   --color-night-2: var(--night-2);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-iris: var(--iris);
-  --color-iris-deep: var(--iris-deep);
+  --color-signal: var(--signal);
+  --color-signal-deep: var(--signal-deep);
   --color-coral: var(--coral);
   --color-mist: var(--mist);
 
@@ -44,7 +44,7 @@
   /* type: Geist for everything readable, Geist Mono for stack tags and URLs */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-archivo), var(--font-sans);
 
   /* radius */
   --radius-sm: calc(var(--radius) * 0.6);
@@ -63,39 +63,59 @@
   color-scheme: dark;
 
   /* brand palette */
-  --night: #130f18;
-  --night-2: #1c1624;
-  --paper: #f5f2ee;
-  --ink: #17131c;
-  --iris: #8b6cff;
-  --iris-deep: #5b3fd6;
-  --coral: #ff6b47;
-  --mist: #a79fb3;
+  --night: #141414;
+  --night-2: #1d1d1d;
+  --paper: #e9e9e7;
+  --ink: #141414;
+  --signal: #e0141d;
+  --signal-deep: #b80f17;
+  --coral: #ff5a4f;
+  --mist: #a8a8a5;
 
   /* semantic */
   --background: var(--night);
-  --foreground: #f3eff7;
+  --foreground: #f2f2f0;
   --card: var(--night-2);
-  --card-foreground: #f3eff7;
+  --card-foreground: #f2f2f0;
   --popover: var(--night-2);
-  --popover-foreground: #f3eff7;
-  --primary: var(--iris);
+  --popover-foreground: #f2f2f0;
+  --primary: var(--signal);
   --primary-foreground: #ffffff;
-  --secondary: #2a2233;
-  --secondary-foreground: #f3eff7;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #f2f2f0;
   --muted: var(--night-2);
   --muted-foreground: var(--mist);
-  --accent: #2a2233;
-  --accent-foreground: #f3eff7;
+  --accent: #2a2a2a;
+  --accent-foreground: #f2f2f0;
   --destructive: #ff5a5f;
   --border: rgb(255 255 255 / 0.09);
   --input: rgb(255 255 255 / 0.14);
-  --ring: var(--iris);
+  --ring: var(--signal);
   --radius: 0.875rem;
 
   /* layout */
   --gutter: max(5vw, 16px);
   --content: 1240px;
+}
+
+/* Poster type: Archivo at its widest and heaviest. */
+@utility font-wide {
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Crumpled grid paper, and its black counterpart. */
+@utility texture-paper {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--paper) url(/texture/paper.webp) 0 0 / 900px;
+}
+@utility texture-dark {
+  background: var(--night) url(/texture/paper-dark.webp) 0 0 / 900px;
 }
 
 @layer base {
@@ -112,11 +132,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--iris);
+    background: var(--signal);
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--iris);
+    outline: 2px solid var(--signal);
     outline-offset: 3px;
   }
 }
