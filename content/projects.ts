@@ -64,6 +64,27 @@ export const projects: Project[] = [
     ...media("lash-by-rita"),
   },
   {
+    slug: "kcal",
+    name: "Kaduna Climate Action Lab",
+    oneLiner:
+      "The website for a youth-led climate initiative of the Global Shapers Community Kaduna Hub. Visitors explore its programmes and a 3D map of Kaduna State, then sign up to volunteer, partner or give support.",
+    kind: "Client work",
+    role: "Designed, built and deployed",
+    audience: "Young people, communities, partners and supporters who want to take part in climate action across Kaduna State.",
+    features: [
+      "A 3D map of Kaduna State's 23 local government areas, marking the seven in KCAL's Phase One plan.",
+      "Pages for programmes, the climate fellowship, focus areas, impact targets, the team and partners.",
+      "Volunteer, partner and support forms that save to a Supabase database, with row-level security and spam protection.",
+      "Light and dark themes, and layouts that work on phones."
+    ],
+    categories: ["Web", "DevOps"],
+    status: "Live",
+    stack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Three.js", "Supabase", "Vercel"],
+    live: "https://www.kcalproject.site",
+    ring: shots("kcal", 6),
+    ...media("kcal"),
+  },
+  {
     slug: "nestwell-realty",
     name: "Nestwell Realty",
     oneLiner:

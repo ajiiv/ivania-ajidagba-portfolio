@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-22)
+- Added Kaduna Climate Action Lab (kcalproject.site) to the work section, with real screenshots. Five projects now deal into three columns on wide screens.
+- `scripts/capture.mjs` crops full-page captures that exceed the WebP height limit.
+
 ## 1.2.0 (2026-12-03)
 - Experience is now a scroll-driven slat shutter: earlier social media roles open up to reveal the current freelance web developer role. The bullet-point write-up is gone; education sits in the caption.
 

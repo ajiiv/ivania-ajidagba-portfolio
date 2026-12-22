@@ -16,7 +16,7 @@ FastAPI contact API. It is her shop window for freelance and full-time work.
 - Crystal hero (`components/ui/prism-hero.tsx` + `prism-hero-section.tsx`, R3F). Verified live.
 - Glass rail nav from `lg` up (`components/site-sidebar.tsx`); `SiteNav` top bar below `lg`.
   Scroll-spy, smooth scroll, hash rewrite — all verified live at 1396px.
-- Four projects dealt in on scroll (`components/work-deal.tsx`), five ship steps
+- Five projects dealt in on scroll (`components/work-deal.tsx`), five ship steps
   (`components/ship-deal.tsx`), both on `components/ui/card-deal.tsx`.
 - Rail-clearance fixes for every section (commits `5c4c957`, `8e6c70b`).
 - **Mobile checked on the live site, 15 Dec 2026** (Ivania, on her own phone): below `lg` the

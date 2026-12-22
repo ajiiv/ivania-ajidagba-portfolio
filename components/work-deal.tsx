@@ -17,8 +17,8 @@ export function WorkDeal({ projects }: { projects: Project[] }) {
     content: (
       <div className="flex h-full w-full flex-col bg-[var(--deal-bg,var(--paper))] text-[var(--deal-ink,var(--ink))] [container-type:size]">
         {/* The real screen, filling the top of the card. CardDeal draws each face 50 times (24 strips
-            x 2 copies, plus the flat face), so this is a CSS background rather than an <img>: four
-            network requests either way, but no 200 image elements and srcsets to lay out. */}
+            x 2 copies, plus the flat face), so this is a CSS background rather than an <img>: one
+            network request per project either way, but no 200 image elements and srcsets to lay out. */}
         <div
           className="m-[3cqw] mb-0 flex-1 overflow-hidden rounded-[2cqw] bg-black/5 bg-cover bg-top bg-no-repeat"
           style={{ backgroundImage: `url(${p.desktop})` }}
@@ -26,7 +26,7 @@ export function WorkDeal({ projects }: { projects: Project[] }) {
         {/* The label strip takes the light, so the card still reads as filling and draining. */}
         <div className="flex items-end justify-between gap-[3cqw] p-[4cqw]">
           <span className="text-[6.4cqw] leading-none font-bold tracking-[-0.03em]">{p.name}</span>
-          <span className="text-right font-mono text-[2.6cqw] leading-[1.4] tracking-[0.04em] uppercase text-[var(--deal-mute,color-mix(in_srgb,var(--ink)_60%,transparent))]">
+          <span className="shrink-0 whitespace-nowrap text-right font-mono text-[2.6cqw] leading-[1.4] tracking-[0.04em] uppercase text-[var(--deal-mute,color-mix(in_srgb,var(--ink)_60%,transparent))]">
             {p.kind}
             <br />
             {p.status}
@@ -39,10 +39,10 @@ export function WorkDeal({ projects }: { projects: Project[] }) {
   return (
     <CardDeal
       cards={cards}
-      columns={2}
+      columns={3}
       aspect={0.72}
       radius={18}
-      length={3.2}
+      length={3.6}
       tint="var(--iris)"
       tintInk="#ffffff"
       curl={100}
@@ -75,7 +75,7 @@ export function WorkDeal({ projects }: { projects: Project[] }) {
           }}
         >
           <h2 className="text-[clamp(32px,6vw,68px)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
-            <span className="block">Four projects.</span>
+            <span className="block">Five projects.</span>
             <span className="block text-mist">Every one of them real.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-[46ch] text-[17px] text-mist">Scroll to deal them.</p>

@@ -15,6 +15,7 @@ const CHATBUDDY = process.env.CHATBUDDY_URL || "http://127.0.0.1:3911"
 
 const PROJECTS = [
   { id: "lash-by-rita", base: "https://lash-by-rita.vercel.app", pages: ["/"], ring: [0, 0.14, 0.3, 0.46, 0.62, 0.8] },
+  { id: "kcal", base: "https://www.kcalproject.site", pages: ["/"], ring: [0, 0.14, 0.3, 0.46, 0.62, 0.8] },
   { id: "nestwell-realty", base: "https://nestwell-realty.vercel.app", pages: ["/", "/properties.html", "/property.html?id=gwarinpa-terrace"], ring: [0, 0.3, 0.6] },
   { id: "clipforge", base: "https://clipforgehq.vercel.app", pages: ["/"], ring: [0, 0.35, 0.7] },
   { id: "chatbuddy", base: CHATBUDDY, pages: ["/"], ring: [0], chat: true },
@@ -43,7 +44,11 @@ async function settle(page) {
 }
 
 async function save(buf, file, width) {
-  await sharp(buf).resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(file)
+  // WebP cannot exceed 16383px a side, so very long full-page captures keep only their top.
+  const m = await sharp(buf).metadata()
+  const scale = Math.min(1, width / m.width)
+  const height = Math.min(m.height, Math.floor(16000 / scale))
+  await sharp(buf).extract({ left: 0, top: 0, width: m.width, height }).resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(file)
 }
 
 const QUESTIONS = ["What are your delivery options?", "Do you have any hoodies?", "How do I return an item?"]

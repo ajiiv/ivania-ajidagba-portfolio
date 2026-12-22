@@ -1,7 +1,7 @@
 # Ivania Ajidagba · Portfolio
 
 Portfolio and personal-brand site for **Ivania Ajidagba**, Web Developer & DevOps Practitioner.
-It shows four projects (Lash by Rita, Nestwell Realty, ChatBuddy, ClipForge), an AI section, skills, experience and a contact form backed by a small Python API.
+It shows five projects (Lash by Rita, Kaduna Climate Action Lab, Nestwell Realty, ChatBuddy, ClipForge), an AI section, skills, experience and a contact form backed by a small Python API.
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, three.js (halo ring hero), GSAP (project stack)
 - **Backend:** FastAPI as one Vercel Python function (`api/index.py`), messages stored in Supabase Postgres

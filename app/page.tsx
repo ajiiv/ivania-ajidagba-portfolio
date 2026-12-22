@@ -26,7 +26,7 @@ export default function Home() {
       <SiteSidebar name={site.name} projects={projects} />
       <PrismHeroSection />
 
-      {/* The hero's second beat: the four projects deal in as cards. */}
+      {/* The hero's second beat: the projects deal in as cards. */}
       <section id="work">
         <h2 className="sr-only">Selected work</h2>
         <WorkDeal projects={projects} />
