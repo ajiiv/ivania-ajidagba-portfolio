@@ -2,7 +2,7 @@
 // Facts here are confirmed by Ivania or verified in the project's repo.
 // Do not add claims (clients, numbers, outcomes) that are not confirmed.
 
-export type ProjectKind = "Client work" | "Personal project" | "Collaboration"
+export type ProjectKind = "Client work" | "Concept project" | "Personal project" | "Collaboration"
 export type ProjectCategory = "Web" | "AI" | "DevOps"
 export type ProjectStatus = "Live" | "Live (demo mode)" | "In progress"
 
@@ -100,29 +100,29 @@ export const projects: Project[] = [
     ...media("kcal"),
   },
   {
-    slug: "nestwell-realty",
-    name: "Nestwell Realty",
+    slug: "nova-space-interiors",
+    name: "Nova Space Interiors",
     oneLiner:
-      "A real estate website for a fictional agency. Visitors search and filter listings, browse property galleries and maps, and send enquiries that are saved to a database.",
-    kind: "Personal project",
+      "A proposed website for a furniture and interiors showroom in Jabi, Abuja. Visitors browse seven collections, look at pieces up close, and send an enquiry straight to WhatsApp.",
+    kind: "Concept project",
     role: "Designed, built and deployed",
-    audience: "People looking to buy or rent a home in Lagos, Abuja, Kaduna and Port Harcourt. The agency is fictional; the site is a full working practice build.",
+    audience: "People furnishing a home in Abuja who want to see a showroom's range before they visit.",
     features: [
-      "Search and filter listings by buy or rent, city, type, bedrooms and price.",
-      "Property pages with a photo gallery and a map.",
-      "Enquiry and viewing forms that save to a Supabase database, with an admin page that lists them.",
-      "Redeploys automatically on Vercel every time code is pushed to GitHub."
+      "A moving hero of illustrated furniture that pauses on hover and stays still for visitors who prefer less motion.",
+      "Seven collections with their own pages, plus featured pieces, materials and showroom sections.",
+      "An enquiry form that checks the details, then opens the finished message in WhatsApp.",
+      "Light and dark themes, with accessibility, keyboard and mobile checks run as scripts."
     ],
-    categories: ["Web", "DevOps"],
+    note: "An unsolicited concept, not commissioned by the business. The furniture is illustrated.",
+    categories: ["Web"],
     status: "Live",
-    stack: ["JavaScript", "Node.js", "Express", "Supabase", "PostgreSQL", "Vercel"],
-    live: "https://nestwell-realty.vercel.app",
-    repo: "https://github.com/ajiiv/nestwell-realty",
-    poster: "Nestwell\nRealty",
-    accent: "#2f7d5b",
-    ribbon: ribbon("nestwell-realty", 2),
-    ring: shots("nestwell-realty", 7),
-    ...media("nestwell-realty"),
+    stack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Motion", "Vercel"],
+    live: "https://nova-space-interiors.vercel.app",
+    poster: "Nova Space\nInteriors",
+    accent: "#a9713f",
+    ribbon: ribbon("nova-space-interiors", 3),
+    ring: shots("nova-space-interiors", 4),
+    ...media("nova-space-interiors"),
   },
   {
     slug: "chatbuddy",
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     live: "https://clipforgehq.vercel.app",
     poster: "Clip\nForge",
     accent: "#c98a1b",
-    ribbon: ribbon("clipforge", 3),
+    ribbon: ribbon("clipforge", 2),
     ring: shots("clipforge", 3),
     ...media("clipforge"),
   },

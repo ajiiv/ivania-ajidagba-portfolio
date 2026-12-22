@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.0 (2026-12-22)
+- Nova Space Interiors (concept) replaces Nestwell Realty, whose site is offline.
+
 ## 2.0.0 (2026-12-22)
 - New look: crumpled grid paper, black and signal red, with Archivo Expanded for headings.
 - New hero: "Hi, I'm Ivania", with a ribbon of real project screens spinning through it (`helix-ribbon-hero.tsx`).

@@ -16,7 +16,7 @@ const CHATBUDDY = process.env.CHATBUDDY_URL || "http://127.0.0.1:3911"
 const PROJECTS = [
   { id: "lash-by-rita", base: "https://lash-by-rita.vercel.app", pages: ["/"], ring: [0, 0.14, 0.3, 0.46, 0.62, 0.8] },
   { id: "kcal", base: "https://www.kcalproject.site", pages: ["/"], ring: [0, 0.14, 0.3, 0.46, 0.62, 0.8] },
-  { id: "nestwell-realty", base: "https://nestwell-realty.vercel.app", pages: ["/", "/properties.html", "/property.html?id=gwarinpa-terrace"], ring: [0, 0.3, 0.6] },
+  { id: "nova-space-interiors", base: "https://nova-space-interiors.vercel.app", pages: ["/"], ring: [0, 0.25, 0.5, 0.75] },
   { id: "clipforge", base: "https://clipforgehq.vercel.app", pages: ["/"], ring: [0, 0.35, 0.7] },
   { id: "chatbuddy", base: CHATBUDDY, pages: ["/"], ring: [0], chat: true },
 ]

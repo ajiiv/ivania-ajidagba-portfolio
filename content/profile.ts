@@ -7,17 +7,17 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
     skills: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"],
-    evidence: "Used across Lash by Rita, Nestwell Realty, ChatBuddy and this site.",
+    evidence: "Used across Lash by Rita, Kaduna Climate Action Lab, ChatBuddy and this site.",
   },
   {
     title: "Frontend",
     skills: ["Responsive, mobile-first layouts", "Accessibility", "Reduced-motion support", "Interactive UI (calendars, galleries, filters)", "Next.js", "React", "Tailwind CSS"],
-    evidence: "Lash by Rita's booking calendar, Nestwell's search and galleries, this portfolio.",
+    evidence: "Lash by Rita's booking calendar, Kaduna Climate Action Lab's 3D map, Nova's collections, this portfolio.",
   },
   {
     title: "Backend & data",
     skills: ["FastAPI", "Node.js", "Express", "REST APIs", "Form validation", "Admin authentication", "PostgreSQL", "Supabase", "Neon"],
-    evidence: "Lash by Rita (FastAPI + Postgres), Nestwell (Express + Supabase), ChatBuddy (Express).",
+    evidence: "Lash by Rita (FastAPI + Postgres), Kaduna Climate Action Lab (Supabase), ChatBuddy (Express).",
   },
   {
     title: "DevOps",
@@ -60,7 +60,7 @@ export const experience: Role[] = [
     when: "2025 – present",
     points: [
       "Designed, built and deployed Lash by Rita, a booking website for a paying client, with a FastAPI backend, Postgres and an admin page.",
-      "Built Nestwell Realty and ChatBuddy as personal projects: a full real estate site and an AI assistant for websites.",
+      "Built Nova Space Interiors as a concept site for a furniture showroom, and ChatBuddy, an AI assistant for websites, as a personal project.",
       "Test and help improve ClipForge, an AI video clipping tool, as a collaborator.",
       "Handle my own deployments, environment configuration and security checks on Vercel and GitHub.",
     ],

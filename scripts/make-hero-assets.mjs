@@ -7,7 +7,7 @@ import sharp from "sharp"
 import { existsSync, mkdirSync } from "node:fs"
 
 // Fractions of the full-page desktop capture where each extra crop starts.
-const CROPS = { "lash-by-rita": [0.2, 0.5], kcal: [0.12, 0.3], "nestwell-realty": [0.35], chatbuddy: [], clipforge: [0.4, 0.62] }
+const CROPS = { "lash-by-rita": [0.2, 0.5], kcal: [0.12, 0.3], "nova-space-interiors": [0.2, 0.45], chatbuddy: [], clipforge: [0.4] }
 
 for (const [slug, stops] of Object.entries(CROPS)) {
   const dir = `public/work/${slug}`
